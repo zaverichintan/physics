@@ -63,7 +63,7 @@ dft_shift = np.fft.fftshift(dft)
 #for only FFT output
 # performing fft on the image
 f = np.fft.fft2(ref)
-# performing shift 
+# performing shift
 fshift = np.fft.fftshift(f)
 magnitude_spectrum = 20*np.log(np.abs(fshift))
 
@@ -85,8 +85,8 @@ ref_back = cv2.idft(f_ishift)
 # ref_phase_var = cv2.phase(ref_back[:,:,0],ref_back[:,:,1])
 ref_back_mag , ref_phase_var = cv2.cartToPolar(ref_back[:,:,0],ref_back[:,:,1])
 
-# print ref_phase_var
-#show images
+print ref_phase_var
+# show images
 plt.subplot(221),plt.imshow(ref, cmap = 'gray')
 plt.title('Input Image'), plt.xticks([]), plt.yticks([])
 
@@ -99,7 +99,7 @@ plt.title('Output image'), plt.xticks([]), plt.yticks([])
 plt.subplot(224),plt.imshow(ref_phase_var, cmap = 'gray')
 plt.title('Phase image'), plt.xticks([]), plt.yticks([])
 
-# plt.show()
+plt.show()
 
 # from operator import sub
 
@@ -108,7 +108,7 @@ plt.title('Phase image'), plt.xticks([]), plt.yticks([])
 print "imh phase var", img_phase_var.shape
 
 diff =[]
-temp = 0 
+temp = 0
 temp1=0
 
 # diff = np.subtract(ref_phase_var, img_phase_var)
