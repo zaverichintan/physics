@@ -29,6 +29,7 @@ print "mask",mask.shape
 
 # apply mask and inverse DFT
 fshift = dft_shift*mask
+print fshift
 
 f_ishift = np.fft.ifftshift(fshift)
 print fshift.shape
@@ -37,13 +38,10 @@ img_back = cv2.idft(f_ishift)
 
 print img_back.shape
 
-# img_back_mag = cv2.magnitude(img_back[:,:,0],img_back[:,:,1])
-# img_phase_var = cv2.phase(img_back[:,:,0],img_back[:,:,1])
 img_back_mag , img_phase_var = cv2.cartToPolar(img_back[:,:,0],img_back[:,:,1])
 
 #show images
 plt.subplot(221),plt.imshow(img, cmap = 'gray')
-
 plt.title('Input Image'), plt.xticks([]), plt.yticks([])
 
 plt.subplot(222),plt.imshow(magnitude_spectrum, cmap = 'gray')
@@ -56,6 +54,7 @@ plt.subplot(224),plt.imshow(img_phase_var, cmap = 'gray')
 plt.title('Phase image'), plt.xticks([]), plt.yticks([])
 
 plt.show()
+
 #for refernece
 dft = cv2.dft(np.float32(ref),flags = cv2.DFT_COMPLEX_OUTPUT)
 dft_shift = np.fft.fftshift(dft)
@@ -81,8 +80,6 @@ fshift = dft_shift*mask
 f_ishift = np.fft.ifftshift(fshift)
 ref_back = cv2.idft(f_ishift)
 
-# ref_back_mag = cv2.magnitude(ref_back[:,:,0],ref_back[:,:,1])
-# ref_phase_var = cv2.phase(ref_back[:,:,0],ref_back[:,:,1])
 ref_back_mag , ref_phase_var = cv2.cartToPolar(ref_back[:,:,0],ref_back[:,:,1])
 
 print ref_phase_var
@@ -124,7 +121,8 @@ for i in range(0,len(diff)):
 	for j in range(0,len(diff[0])):
 		if ( diff[i][j] < 0 ):
 			diff[i][j] = diff[i][j] + 6.28
-		# threshold
+
+# threshold
 
 avg = np.ma.average(diff)
 print "avg",avg
@@ -135,6 +133,8 @@ for i in range(0,len(diff)):
 print diff.shape
 
 plt.plot(diff)
+
+cv2.imwrite("diff.bmp",diff)
 
 plt.subplot(111),plt.imshow(diff)
 plt.pcolormesh(diff)
