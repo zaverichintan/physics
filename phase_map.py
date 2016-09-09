@@ -1,11 +1,12 @@
 import cv2
 import numpy as np
 from matplotlib import pyplot as plt
+from skimage.restoration import unwrap_phase
 
 #reading image 
-img = cv2.imread('c2.bmp',0)
+img = cv2.imread('c1.bmp',0)
 print "image",img.shape
-ref = cv2.imread('r2.bmp',0)
+ref = cv2.imread('r1.bmp',0)
 
 dft = cv2.dft(np.float32(img),flags = cv2.DFT_COMPLEX_OUTPUT)
 dft_shift = np.fft.fftshift(dft)
@@ -18,8 +19,8 @@ fshift = np.fft.fftshift(f)
 magnitude_spectrum = 20*np.log(np.abs(fshift))
 
 rows, cols = img.shape
-crow = 179
-ccol = 316
+crow = 178
+ccol = 315
 # create a mask first, center square is 1, remaining all zeros
 mask = np.zeros((rows,cols,1), np.uint8)
 
@@ -108,13 +109,11 @@ diff =[]
 temp = 0
 temp1=0
 
-# diff = np.subtract(ref_phase_var, img_phase_var)
-diff = np.subtract( img_phase_var, ref_phase_var)
+diff = np.subtract(ref_phase_var, img_phase_var)
+# diff = np.subtract( img_phase_var, ref_phase_var)
 
 print "len 1",len(diff)
 print "len 2",len(diff[0])
-# unwrapping
-#np.unwrap(diff)
 
 
 for i in range(0,len(diff)):
@@ -122,9 +121,14 @@ for i in range(0,len(diff)):
 		if ( diff[i][j] < 0 ):
 			diff[i][j] = diff[i][j] + 6.28
 
+# unwrapping
+
+diff = unwrap_phase(diff)
+
 # threshold
 
 avg = np.ma.average(diff)
+
 print "avg",avg
 for i in range(0,len(diff)):
 	for j in range(0,len(diff[0])):
@@ -134,7 +138,7 @@ print diff.shape
 
 plt.plot(diff)
 
-cv2.imwrite("diff.bmp",diff)
+cv2.imwrite("diff23.bmp",diff)
 
 plt.subplot(111),plt.imshow(diff)
 plt.pcolormesh(diff)

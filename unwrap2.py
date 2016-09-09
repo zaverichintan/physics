@@ -6,7 +6,8 @@ import cv2
 
 # Load an image as a floating-point grayscale
 # image = color.rgb2gray(img_as_float(data.chelsea()))
-image = cv2.imread('diff.bmp',0)
+# image = cv2.imread('diff.bmp',0)
+image = cv2.imread('phase_unwrapped.bmp',0)
 
 # Scale the image to [0, 4*pi]
 # image = exposure.rescale_intensity(image, out_range=(0, 2 * np.pi))
@@ -17,11 +18,11 @@ image_unwrapped = unwrap_phase(image)
 fig, ax = plt.subplots(1, 2, sharex=True, sharey=True, subplot_kw={'adjustable':'box-forced'})
 ax1, ax2 = ax.ravel()
 
-fig.colorbar(ax1.imshow(image, vmin=0, vmax=4 * np.pi), ax=ax1)
+fig.colorbar(ax1.imshow(image,cmap="gray"), ax=ax1)
 ax1.set_title('Original')
 
 
-fig.colorbar(ax2.imshow(image_unwrapped), ax=ax2)
+fig.colorbar(ax2.imshow(image_unwrapped,cmap="gray"), ax=ax2)
 ax2.set_title('After phase unwrapping')
 
 plt.show()
