@@ -127,20 +127,41 @@ diff = unwrap_phase(diff)
 
 # threshold
 
-avg = np.ma.average(diff)
+avg = np.average(diff)
 
 print "avg",avg
 for i in range(0,len(diff)):
 	for j in range(0,len(diff[0])):
-		if ( diff[i][j] < avg ):
-			diff[i][j] = avg
+		if ( diff[i][j] < 3.2 ):
+			diff[i][j] = 0
+
+
+
+# for image manipulation
+# for i in range(0,len(diff)):
+# 	for j in range(0,len(diff[0])):
+# 		if ( diff[i][j] == 0 ):
+# 			diff[i][j] = 1
+# for i in range(0,len(diff)):
+# 	for j in range(0,len(diff[0])):
+# 		if ( diff[i][j] > 3.2 ):
+# 			diff[i][j] = 1
+
 print diff.shape
+
+# Gaussian Filter
+# diff = cv2.GaussianBlur(diff,(5,5),0)
+
+# kernel = np.ones((5,5),np.float32)/25
+# diff = cv2.filter2D(diff,-1,kernel)
+
 
 plt.plot(diff)
 
-cv2.imwrite("diff23.bmp",diff)
 
-plt.subplot(111),plt.imshow(diff)
+cv2.imwrite("diff_with_unwrapp.bmp",diff)
+
+plt.subplot(111),plt.imshow(diff,cmap = 'gray')
 plt.pcolormesh(diff)
 plt.colorbar()
 plt.title('Phase Difference'), plt.xticks([]), plt.yticks([])
