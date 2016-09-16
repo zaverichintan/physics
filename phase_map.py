@@ -142,10 +142,10 @@ for i in range(0,len(diff)):
 # 	for j in range(0,len(diff[0])):
 # 		if ( diff[i][j] == 0 ):
 # 			diff[i][j] = 1
-# for i in range(0,len(diff)):
-# 	for j in range(0,len(diff[0])):
-# 		if ( diff[i][j] > 3.2 ):
-# 			diff[i][j] = 1
+for i in range(0,len(diff)):
+	for j in range(0,len(diff[0])):
+		if ( diff[i][j] > 3.2 ):
+			diff[i][j] = 1
 
 print diff.shape
 
@@ -159,7 +159,7 @@ print diff.shape
 plt.plot(diff)
 
 
-cv2.imwrite("diff_with_unwrapp.bmp",diff)
+cv2.imwrite("diff_with_unwrapp.png",diff)
 
 plt.subplot(111),plt.imshow(diff,cmap = 'gray')
 plt.pcolormesh(diff)

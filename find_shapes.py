@@ -18,9 +18,13 @@ shapeMask = cv2.inRange(image, lower, upper)
 # find the contours in the mask
 (cnts, _) = cv2.findContours(shapeMask.copy(), cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
 print "I found %d black shapes" % (len(cnts))
-# cv2.imshow("Mask", shapeMask)
-plt.subplot(111),plt.imshow(shapeMask)
-plt.title('Phase Difference'), plt.xticks([]), plt.yticks([])
+
+
+plt.subplot(211),plt.imshow(image)
+plt.title('Image'), plt.xticks([]), plt.yticks([])
+
+plt.subplot(212),plt.imshow(shapeMask)
+plt.title('Masked Image'), plt.xticks([]), plt.yticks([])
 plt.show()
 
 # loop over the contours
