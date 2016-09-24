@@ -1,41 +1,44 @@
-import cv2
-import numpy as np
-from matplotlib import pyplot as plt
+import matplotlib.pyplot as plt
 
-# simple averaging filter without scaling parameter
-mean_filter = np.ones((3,3))
 
-# creating a guassian filter
-x = cv2.getGaussianKernel(5,10)
-gaussian = x*x.T
+# from matplotlib.patches import Rectangle
 
-# different edge detecting filters
-# scharr in x-direction
-scharr = np.array([[-3, 0, 3],
-                   [-10,0,10],
-                   [-3, 0, 3]])
-# sobel in x direction
-sobel_x= np.array([[-1, 0, 1],
-                   [-2, 0, 2],
-                   [-1, 0, 1]])
-# sobel in y direction
-sobel_y= np.array([[-1,-2,-1],
-                   [0, 0, 0],
-                   [1, 2, 1]])
-# laplacian
-laplacian=np.array([[0, 1, 0],
-                    [1,-4, 1],
-                    [0, 1, 0]])
+class Annotate(object):
+    x0 = None
+    y0 = None
+    x1 = None
+    y1 = None
 
-filters = [mean_filter, gaussian, laplacian, sobel_x, sobel_y, scharr]
-filter_name = ['mean_filter', 'gaussian','laplacian', 'sobel_x', \
-                'sobel_y', 'scharr_x']
-fft_filters = [np.fft.fft2(x) for x in filters]
-fft_shift = [np.fft.fftshift(y) for y in fft_filters]
-mag_spectrum = [np.log(np.abs(z)+1) for z in fft_shift]
+    def __init__(self):
+        self.ax = plt.gca()
+        # self.rect = Rectangle((0,0), 1, 1)
 
-for i in xrange(6):
-    plt.subplot(2,3,i+1),plt.imshow(mag_spectrum[i],cmap = 'gray')
-    plt.title(filter_name[i]), plt.xticks([]), plt.yticks([])
+        # self.ax.add_patch(self.rect)
+        self.ax.figure.canvas.mpl_connect('button_press_event', self.on_press)
+        self.ax.figure.canvas.mpl_connect('button_release_event', self.on_release)
 
+    def on_press(self, event):
+        print 'press'
+        x0 = event.xdata
+        y0 = event.ydata
+        # return x0,y0
+
+    def on_release(self, event):
+        print 'release'
+        x1 = event.xdata
+        y1 = event.ydata
+        # self.rect.set_width(self.x1 - self.x0)
+        # self.rect.set_height(self.y1 - self.y0)
+        # self.rect.set_xy((self.x0, self.y0))
+        # self.ax.figure.canvas.draw()
+        # print x1,y1
+        self.calculate()
+
+    def calculate(self):
+        print "calculate"
+
+
+a = Annotate()
+x0, y0, x1, y1 = a.x0, a.y0, a.x1, a.y1
+# print x0, y0, x1, y1
 plt.show()
