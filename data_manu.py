@@ -23,8 +23,6 @@ a = data_in["volume"]
 print a
 # removed line 367
 
-#
-
 # data_in.drop('PA', axis=1, inplace=True)
 # data_in.drop('PA/vol', axis=1, inplace=True)
 # data_in.drop('skew', axis=1, inplace=True)
@@ -130,10 +128,11 @@ pred = clf.predict(features_test)
 # print probob
 
 # tree.export_graphviz(clf, out_file='tree.dot', feature_names=['volume', 'mean_thick', 'max_thick', 'std_thick', 'dia', 'CSA', 'SA', 'Sph'])
-tree.export_graphviz(clf, out_file='tree.dot',
-                     feature_names=['threshold', 'volume', 'mean_thick', 'max_thick', 'std_thick', 'CV thick', 'PA',
-                                    'PA/vol', 'dia', 'CSA', 'SA', 'Sph', 'skew', 'Kurt', 'Ar1', 'Sph_with_ri',
-                                    'SA/vol'])
+
+# tree.export_graphviz(clf, out_file='tree.dot',
+#                      feature_names=['threshold', 'volume', 'mean_thick', 'max_thick', 'std_thick', 'CV thick', 'PA',
+#                                     'PA/vol', 'dia', 'CSA', 'SA', 'Sph', 'skew', 'Kurt', 'Ar1', 'Sph_with_ri',
+#                                     'SA/vol'])
 # predin = clf.predict(data_new_pred)
 # print predin
 
