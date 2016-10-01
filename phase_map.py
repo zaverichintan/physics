@@ -181,23 +181,33 @@ avg = globvar_avg
 
 def printing():
     print globvar_avg
-
+    print diff
     plt.close("all")
     print "avg", globvar_avg
     for i in range(0, len(diff)):
         for j in range(0, len(diff[0])):
             # if ( diff[i][j] < 1.4):  #avg = 0.82
-            # if (diff[i][j] < globvar_avg):
-            # diff[i][j] = 0
-            diff[i][j] = diff[i][j] - globvar_avg
+            if (diff[i][j] < globvar_avg):
+                diff[i][j] = 0
+            # diff[i][j] = diff[i][j] - globvar_avg
 
             if (diff[i][j] < 0):
                 diff[i][j] = diff[i][j] * -1.0
 
-    cv2.imwrite("diff_after_thr.png", diff)
+    print(diff)
+    # saveimage()
+    res = np.float32(diff)
+    scaling_factor = np.float32(255 / 6.28)
+    res = res * scaling_factor
+    cv2.imwrite("diff_after_thr.png", res)
+
+
+# def saveimage():
+# cv2.imwrite("diff_after_thr.png", diff)
 
 
 # for image manipulation
+
 # for i in range(0,len(diff)):
 # 	for j in range(0,len(diff[0])):
 # 		if ( diff[i][j] == 0 ):
