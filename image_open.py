@@ -1,7 +1,9 @@
 import cv2
 from matplotlib import pyplot as plt
 
-img = cv2.imread('diff_after_thr.png', 0)
+# img = cv2.imread('diff_after_thr.png', 0)
+
+img = cv2.imread('images/adv/phasemaps/diff_with_unwrapp-10.png', 0)
 
 print img
 img = img / float(255)
@@ -17,5 +19,8 @@ from skimage import io, filters
 image = img
 # ... or any other NumPy array!
 edges = filters.sobel(image)
+
+# sobel to check the circularity of cells edges
+
 io.imshow(edges)
 io.show()

@@ -1,7 +1,7 @@
 import numpy as np
 import pandas
 from sklearn import cross_validation
-from sklearn import tree
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score
 
 data_in = pandas.read_csv('data/mixed_data_final_input.csv', sep=',', header=None, dtype={'a': np.float64},
@@ -17,10 +17,10 @@ data_new_pred = pandas.read_csv('data/data_new_pred.csv', sep=',', header=None, 
                                        'PA',
                                        'PA/vol', 'dia', 'CSA', 'SA', 'Sph', 'skew', 'Kurt', 'Ar1', 'Sph_with_ri',
                                        'SA/vol'])
-# print data_in
+print data_in
 
-a = data_in["volume"]
-print a
+# a = data_in["volume"]
+# print a
 # removed line 367
 
 # data_in.drop('PA', axis=1, inplace=True)
@@ -42,24 +42,22 @@ print a
 # print data_new_pred.describe()
 # print data_out
 
-import matplotlib.pyplot as plt
-
 #
 # plt.figure(1)
 #
 # # linear
-plt.subplot(111)
-plt.title('Volume')
-plt.hist(data_in["CV thick"])
-# plt.bar(data_in["volume"], 445)
-# plt.grid(True)
-y = data_in["CV thick"]
-N = len(y)
-x = range(N)
-width = 1 / 60
-# plt.bar(x, y, width, color="blue")
-# print x
-plt.show()
+# plt.subplot(111)
+# plt.title('Volume')
+# plt.hist(data_in["CV thick"])
+# # plt.bar(data_in["volume"], 445)
+# # plt.grid(True)
+# y = data_in["CV thick"]
+# N = len(y)
+# x = range(N)
+# width = 1 / 60
+# # plt.bar(x, y, width, color="blue")
+# # print x
+# plt.show()
 # plt.subplot(332)
 # plt.title('mean_thick')
 # plt.hist(data_in["mean_thick"])
@@ -117,12 +115,13 @@ features_train, features_test, labels_train, labels_test = cross_validation.trai
 # features_test.to_csv('tiral.csv')
 # data_new_pred.to_csv('tiral2.csv')
 
-clf = tree.DecisionTreeClassifier(min_samples_split=150)
-# clf = tree.DecisionTreeRegressor(min_samples_split=15)
-
+# clf = tree.DecisionTreeClassifier(min_samples_split=150)
+clf = RandomForestClassifier(n_estimators=100, min_samples_split=2)
 
 clf.fit(features_train, labels_train)
 pred = clf.predict(features_test)
+
+print(clf.feature_importances_)
 
 # probob = clf.predict_proba(features_test)
 # print probob

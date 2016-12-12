@@ -48,11 +48,13 @@ class Annotate(object):
             # print globvar_avg
 
 
-# reading image
-img = cv2.imread('images/c1.bmp', 0)
-# print "image", img.shape
-ref = cv2.imread('images/r1.bmp', 0)
+image_num = '10'
 
+# reading image
+img = cv2.imread('images/adv/' + image_num + '.bmp', 0)
+# print "image", img.shape
+ref = cv2.imread('images/r2.bmp', 0)
+# ref = cv2.imread('images/malaria/positive/r1.bmp', 0)
 dft = cv2.dft(np.float32(img), flags=cv2.DFT_COMPLEX_OUTPUT)
 dft_shift = np.fft.fftshift(dft)
 # print "dft ", dft.shape
@@ -64,8 +66,11 @@ fshift = np.fft.fftshift(f)
 magnitude_spectrum = 20 * np.log(np.abs(fshift))
 
 rows, cols = img.shape
-crow = 178
-ccol = 315
+crow = 176
+ccol = 324
+# crow = 308
+# ccol = 388
+
 # create a mask first, center square is 1, remaining all zeros
 mask = np.zeros((rows, cols, 1), np.uint8)
 
@@ -75,6 +80,7 @@ cv2.circle(mask, (ccol, crow), 30, 1, thickness=-1)
 fshift = dft_shift * mask
 f_ishift = np.fft.ifftshift(fshift)
 img_back = cv2.idft(f_ishift)
+print img_back
 img_back_mag, img_phase_var = cv2.cartToPolar(img_back[:, :, 0], img_back[:, :, 1])
 
 # show images
@@ -90,7 +96,7 @@ plt.title('Output image'), plt.xticks([]), plt.yticks([])
 plt.subplot(224), plt.imshow(img_phase_var, cmap='gray')
 plt.title('Phase image'), plt.xticks([]), plt.yticks([])
 
-# plt.show()
+plt.show()
 
 # for refernece
 dft = cv2.dft(np.float32(ref), flags=cv2.DFT_COMPLEX_OUTPUT)
@@ -104,8 +110,12 @@ fshift = np.fft.fftshift(f)
 magnitude_spectrum = 20 * np.log(np.abs(fshift))
 
 rows, cols = ref.shape
-crow = 179
-ccol = 316
+crow = 176
+ccol = 324
+# crow = 308
+# ccol = 388
+
+
 # create a mask first, center square is 1, remaining all zeros
 mask = np.zeros((rows, cols, 1), np.uint8)
 
@@ -133,7 +143,7 @@ plt.title('Output image'), plt.xticks([]), plt.yticks([])
 plt.subplot(224), plt.imshow(ref_phase_var, cmap='gray')
 plt.title('Phase image'), plt.xticks([]), plt.yticks([])
 
-# plt.show()
+plt.show()
 
 # from operator import sub
 
@@ -168,6 +178,7 @@ diff = unwrap_phase(diff)
 # avg = np.ma.average(diff, weights=range(307200,0,-1))
 # avg = np.average(diff)
 
+
 # To be done
 
 # average of background ( where there is no cell, select the rectangle of background)
@@ -176,7 +187,9 @@ diff = unwrap_phase(diff)
 
 
 a = Annotate(diff)
-avg = globvar_avg
+
+
+# avg = globvar_avg
 
 
 def printing():
@@ -187,19 +200,30 @@ def printing():
     for i in range(0, len(diff)):
         for j in range(0, len(diff[0])):
             # if ( diff[i][j] < 1.4):  #avg = 0.82
-            if (diff[i][j] < globvar_avg):
-                diff[i][j] = 0
-            # diff[i][j] = diff[i][j] - globvar_avg
+            # if (diff[i][j] < globvar_avg):
+            #     diff[i][j] = 0
+            diff[i][j] = diff[i][j] - globvar_avg
 
             if (diff[i][j] < 0):
                 diff[i][j] = diff[i][j] * -1.0
+
+    # local average
+    local_avg = np.average(diff) * 1.8
+
+    for i in range(0, len(diff)):
+        for j in range(0, len(diff[0])):
+
+            if (diff[i][j] < local_avg):
+                diff[i][j] = 0
 
     print(diff)
     # saveimage()
     res = np.float32(diff)
     scaling_factor = np.float32(255 / 6.28)
     res = res * scaling_factor
-    cv2.imwrite("diff_after_thr.png", res)
+
+    # cv2.imwrite("diff_after_thr.png", res)
+    cv2.imwrite('images/adv/phasemaps/diff_with_unwrapp-' + image_num + '.png', res)
 
 
 # def saveimage():
@@ -235,7 +259,7 @@ print diff.shape
 print " a "
 plt.plot(diff)
 
-cv2.imwrite("diff_with_unwrapp.png", diff)
+# cv2.imwrite("images/malaria/negative/phasemaps/diff_with_unwrapp-2.png", diff)
 
 plt.subplot(111), plt.imshow(diff)
 plt.pcolormesh(diff)
