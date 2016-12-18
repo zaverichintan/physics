@@ -1,5 +1,4 @@
 import cv2
-import numpy as np
 from matplotlib import pyplot as plt
 from skimage.restoration import unwrap_phase
 
@@ -51,6 +50,14 @@ class Annotate(object):
 image_num = '10'
 
 # reading image
+# reading image form url
+import numpy as np
+
+# req = urllib.urlopen('http://olbx.in/physics/8.bmp')
+# arr = np.asarray(bytearray(req.read()), dtype=np.uint8)
+# img = cv2.imdecode(arr,0) # 'load it as it is'
+
+
 img = cv2.imread('images/adv/' + image_num + '.bmp', 0)
 # print "image", img.shape
 ref = cv2.imread('images/r2.bmp', 0)

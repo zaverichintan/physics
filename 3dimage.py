@@ -5,7 +5,6 @@ import cv2
 
 import matplotlib.pyplot as plt
 import numpy as np
-
 # img = cv2.imread('diff_after_thr.png', 0)
 
 
@@ -35,6 +34,21 @@ ha = hf.add_subplot(111, projection='3d')
 
 X, Y = np.meshgrid(x, y)
 # print X
+
 ha.plot_surface(X, Y, img_new)
 
 plt.show()
+
+# import matplotlib.cm as cmx
+#
+# cs = 0.5
+#
+# cm = plt.get_cmap("RdYlGn")
+# cNorm = matplotlib.colors.Normalize(vmin=min(cs), vmax=max(cs))
+# scalarMap = cmx.ScalarMappable(norm=cNorm, cmap=cm)
+# fig = plt.figure()
+# ax = Axes3D(fig)
+# ax.scatter(X, Y, img_new, c=scalarMap.to_rgba(cs))
+# scalarMap.set_array(cs)
+# fig.colorbar(scalarMap)
+# plt.show()

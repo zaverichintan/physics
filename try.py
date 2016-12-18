@@ -1,22 +1,20 @@
+import urllib
+
 import cv2
 import numpy as np
 from matplotlib import pyplot as plt
 
-#reading image 
-img = cv2.imread('r1.bmp',0)
-# performing fft on the image
-f = np.fft.fft2(img)
-# performing shift 
-fshift = np.fft.fftshift(f)
-print fshift
+req = urllib.urlopen('http://olbx.in/physics/8.bmp')
+arr = np.asarray(bytearray(req.read()), dtype=np.uint8)
+img = cv2.imdecode(arr, 0)  # 'load it as it is'
 
-magnitude_spectrum = 20*np.log(np.abs(fshift))
-
-# input image
-plt.subplot(121),plt.imshow(img, cmap = 'gray')
-plt.title('Input Image'), plt.xticks([]), plt.yticks([])
-# processed image
-plt.subplot(122),plt.imshow(magnitude_spectrum, cmap = 'gray')
-plt.title('Magnitude Spectrum'), plt.xticks([]), plt.yticks([])
-
+# img = cv2.imread('images/adv/8.bmp', 0)
+#
+print img
+img = img / float(255)
+plt.plot(img)
+plt.subplot(111), plt.imshow(img)
+plt.pcolormesh(img)
+plt.colorbar()
+plt.title('Phase Difference'), plt.xticks([]), plt.yticks([])
 plt.show()
