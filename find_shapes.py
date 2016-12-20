@@ -1,45 +1,49 @@
-# import the necessary packages
-import numpy as np
-from matplotlib import pyplot as plt
-
 import cv2
+import matplotlib.patches as mpatches
+import matplotlib.pyplot as plt
+import numpy as np
+from skimage.color import label2rgb
+from skimage.filters import threshold_otsu
+from skimage.measure import label
+from skimage.measure import regionprops
+from skimage.morphology import closing, square
+from skimage.segmentation import clear_border
 
+# img = cv2.imread('diff_after_thr.png', 0)
 
-# load the image
-image = cv2.imread("finding_shapes_example.png")
-# image = cv2.imread("diff_with_unwrapp.bmp")
+image = cv2.imread('images/adv/phasemaps/diff_with_unwrapp-10.png', 0)
 
-# find all the 'black' shapes in the image
-lower = np.array([0, 0, 0])
-upper = np.array([15, 15, 15])
-shapeMask = cv2.inRange(image, lower, upper)
+# apply threshold
+thresh = threshold_otsu(image)
+print thresh
+bw = closing(image > thresh, square(3))
 
+# remove artifacts connected to image border
+cleared = bw.copy()
+clear_border(cleared)
 
-# find the contours in the mask
-(cnts, _) = cv2.findContours(shapeMask.copy(), cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
-print "I found %d black shapes" % (len(cnts))
+# label image regions
+label_image = label(cleared)
+borders = np.logical_xor(bw, cleared)
+label_image[borders] = -1
+image_label_overlay = label2rgb(label_image, image=image)
 
+fig, ax = plt.subplots(ncols=1, nrows=1, figsize=(12, 12))
+ax.imshow(image_label_overlay)
 
-plt.subplot(211),plt.imshow(image)
-plt.title('Image'), plt.xticks([]), plt.yticks([])
+counter = 0
+for region in regionprops(label_image):
 
-plt.subplot(212),plt.imshow(shapeMask)
-plt.title('Masked Image'), plt.xticks([]), plt.yticks([])
+    counter = counter + 1
+
+    # include big images
+    if (region.area > 150 and region.area < 5500):
+        print(region.area, "yes")
+        # draw rectangle around segmented coins
+        minr, minc, maxr, maxc = region.bbox
+        rect = mpatches.Rectangle((minc, minr), maxc - minc, maxr - minr,
+                                  fill=False, edgecolor='red', linewidth=2)
+        ax.add_patch(rect)
+
+print("counter", counter)
 plt.show()
-
-# loop over the contours
-for c in cnts:
-    # draw the contour and show it
-    cv2.drawContours(image, [c], -1, (0, 255, 0), 2)
-
-plt.subplot(111), plt.imshow(image)
-plt.title('Contours'), plt.xticks([]), plt.yticks([])
-plt.show()
-# im = cv2.imread('test.jpg')
-# imgray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-# ret, thresh = cv2.threshold(imgray, 127, 255, 0)
-# contours, hierarchy = cv2.findContours(thresh, cv2.RETR_TREE, cv2.CHAIN_APPROX_SIMPLE)
-#
-# cv2.drawContours(image,contours,-1,(0,255,0),3)
-#
-# print len(contours)
