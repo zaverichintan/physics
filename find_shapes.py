@@ -32,18 +32,60 @@ fig, ax = plt.subplots(ncols=1, nrows=1, figsize=(12, 12))
 ax.imshow(image_label_overlay)
 
 counter = 0
+rectangle = False
 for region in regionprops(label_image):
 
-    counter = counter + 1
-
     # include big images
-    if (region.area > 150 and region.area < 5500):
-        print(region.area, "yes")
-        # draw rectangle around segmented coins
+    if (region.area > 2000 and region.area < 4050):
         minr, minc, maxr, maxc = region.bbox
-        rect = mpatches.Rectangle((minc, minr), maxc - minc, maxr - minr,
-                                  fill=False, edgecolor='red', linewidth=2)
-        ax.add_patch(rect)
+        print minc, minr
+        # removal of cells on border
+        if (minc < 10):
+            print "corner"
+            continue
+        if (minr < 10):
+            print "corner"
+            continue
+
+        # divide the rectangle into two subparts
+
+        sider = maxr - minr
+        sidec = maxc - minc
+
+        print(sider, sidec)
+        if (sider > sidec * 1.2 and sider < sidec * 2.0):
+            rectangle = True
+            print "longitudnal Rectangle"
+            print("Region", counter + 1, region.area)
+            counter = counter + 2
+
+            rect = mpatches.Rectangle((minc, minr), sidec, sider / 2, fill=False, edgecolor='red', linewidth=2)
+            ax.add_patch(rect)
+
+            rect = mpatches.Rectangle((minc, minr + sider / 2), sidec, sider / 2, fill=False, edgecolor='red',
+                                      linewidth=2)
+            ax.add_patch(rect)
+
+        elif (sidec > sider * 1.2 and sidec < sider * 2.0):
+            rectangle = True
+            print "lateral Rectangle"
+            print("Region", counter + 1, region.area)
+            counter = counter + 2
+
+            rect = mpatches.Rectangle((minc, minr), sidec / 2, sider, fill=False, edgecolor='red', linewidth=2)
+            ax.add_patch(rect)
+
+            rect = mpatches.Rectangle((minc + sidec / 2, minr), sidec / 2, sider, fill=False, edgecolor='red',
+                                      linewidth=2)
+            ax.add_patch(rect)
+
+        else:
+            print("Region", counter + 1, region.area)
+            counter = counter + 1
+
+            rect = mpatches.Rectangle((minc, minr), sidec, sider,
+                                      fill=False, edgecolor='red', linewidth=2)
+            ax.add_patch(rect)
 
 print("counter", counter)
 plt.show()
