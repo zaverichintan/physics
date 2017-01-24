@@ -1,6 +1,7 @@
 import cv2
 from matplotlib import pyplot as plt
 from skimage.restoration import unwrap_phase
+import numpy as np
 
 globvar_avg = 0
 
@@ -47,26 +48,23 @@ class Annotate(object):
             # print globvar_avg
 
 
-image_num = '10'
+image_num = '7'
 
-# reading image
+
 # reading image form url
-import numpy as np
-
 # req = urllib.urlopen('http://olbx.in/physics/8.bmp')
 # arr = np.asarray(bytearray(req.read()), dtype=np.uint8)
 # img = cv2.imdecode(arr,0) # 'load it as it is'
 
-
+# reading image
 img = cv2.imread('images/adv/' + image_num + '.bmp', 0)
 # print "image", img.shape
 ref = cv2.imread('images/r2.bmp', 0)
 # ref = cv2.imread('images/malaria/positive/r1.bmp', 0)
+
 dft = cv2.dft(np.float32(img), flags=cv2.DFT_COMPLEX_OUTPUT)
 dft_shift = np.fft.fftshift(dft)
-# print "dft ", dft.shape
 
-# print "dft shift", dft_shift.shape
 # for only FFT output
 f = np.fft.fft2(img)
 fshift = np.fft.fftshift(f)
@@ -152,10 +150,6 @@ plt.title('Phase image'), plt.xticks([]), plt.yticks([])
 
 plt.show()
 
-# from operator import sub
-
-# diff = map(sub, img_phase_var, ref_phase_var)
-
 print "imh phase var", img_phase_var.shape
 
 diff = []
@@ -163,7 +157,6 @@ temp = 0
 temp1 = 0
 
 diff = np.subtract(ref_phase_var, img_phase_var)  # for first image
-# diff = np.subtract(img_phase_var, ref_phase_var)  # for second image
 
 print "len 1", len(diff)
 print "len 2", len(diff[0])
@@ -181,10 +174,8 @@ diff = unwrap_phase(diff)
 
 # threshold
 
-
 # avg = np.ma.average(diff, weights=range(307200,0,-1))
 # avg = np.average(diff)
-
 
 # To be done
 
@@ -195,9 +186,7 @@ diff = unwrap_phase(diff)
 
 a = Annotate(diff)
 
-
 # avg = globvar_avg
-
 
 def printing():
     print globvar_avg

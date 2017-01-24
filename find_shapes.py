@@ -9,13 +9,22 @@ from skimage.measure import regionprops
 from skimage.morphology import closing, square
 from skimage.segmentation import clear_border
 
+
+import warnings
+warnings.filterwarnings("ignore")
+
 # img = cv2.imread('diff_after_thr.png', 0)
 
-image = cv2.imread('images/adv/phasemaps/diff_with_unwrapp-10.png', 0)
+# image = cv2.imread('images/adv/phasemaps/diff_with_unwrapp-7.png', 0)
+# image = cv2.imread('chintan.bmp', 0)
+image = cv2.imread('diff_with_unwrapp.png', 0)
 
+rows, cols = image.shape
+mask = np.zeros((rows, cols), np.uint8)
 # apply threshold
 thresh = threshold_otsu(image)
-print thresh
+print "thresh", thresh
+
 bw = closing(image > thresh, square(3))
 
 # remove artifacts connected to image border
@@ -28,64 +37,82 @@ borders = np.logical_xor(bw, cleared)
 label_image[borders] = -1
 image_label_overlay = label2rgb(label_image, image=image)
 
+cv2.imshow("labelled" , image_label_overlay)
+cv2.waitKey(0)
+
+
 fig, ax = plt.subplots(ncols=1, nrows=1, figsize=(12, 12))
 ax.imshow(image_label_overlay)
 
 counter = 0
+
 rectangle = False
+contour_list = []
+
 for region in regionprops(label_image):
-
     # include big images
-    if (region.area > 2000 and region.area < 4050):
-        minr, minc, maxr, maxc = region.bbox
-        print minc, minr
+    if (region.area > 1500 and region.area < 5550):
+        y1, x1, y2, x2 = region.bbox
+
         # removal of cells on border
-        if (minc < 10):
+        if (x1 < 10):
             print "corner"
             continue
-        if (minr < 10):
+        if (y1 < 10):
+            print "corner"
+            continue
+        if ( x2 > image.shape[1] -5 ):
+            print "corner"
+            continue
+        if (y2 >image.shape[0] - 5):
             print "corner"
             continue
 
+        # print x1, y1, x2, y2
         # divide the rectangle into two subparts
+        sidex, sidey = x2 - x1,y2 - y1
 
-        sider = maxr - minr
-        sidec = maxc - minc
-
-        print(sider, sidec)
-        if (sider > sidec * 1.2 and sider < sidec * 2.0):
+        if (sidey > sidex * 1.5 and sidey < sidex * 2.1):
             rectangle = True
             print "longitudnal Rectangle"
             print("Region", counter + 1, region.area)
             counter = counter + 2
+            sidey = sidey/2
+            contour_list.append([[x1,y1],[x2,y1+sidey]])
+            contour_list.append([[x1,y1+sidey],[x2,y2]])
 
-            rect = mpatches.Rectangle((minc, minr), sidec, sider / 2, fill=False, edgecolor='red', linewidth=2)
-            ax.add_patch(rect)
-
-            rect = mpatches.Rectangle((minc, minr + sider / 2), sidec, sider / 2, fill=False, edgecolor='red',
-                                      linewidth=2)
-            ax.add_patch(rect)
-
-        elif (sidec > sider * 1.2 and sidec < sider * 2.0):
+        elif (sidex > sidey * 1.5 and sidex < sidey * 2.1):
             rectangle = True
             print "lateral Rectangle"
             print("Region", counter + 1, region.area)
             counter = counter + 2
-
-            rect = mpatches.Rectangle((minc, minr), sidec / 2, sider, fill=False, edgecolor='red', linewidth=2)
-            ax.add_patch(rect)
-
-            rect = mpatches.Rectangle((minc + sidec / 2, minr), sidec / 2, sider, fill=False, edgecolor='red',
-                                      linewidth=2)
-            ax.add_patch(rect)
-
+            sidex = sidex/2
+            contour_list.append([x1,y1,x1+sidex,y2])
+            contour_list.append([[x1+sidex,y1],[x2,y2]])
         else:
             print("Region", counter + 1, region.area)
             counter = counter + 1
+            contour_list.append([[x1,y1],[x2,y2]])
+            # mask[x1:x2,y1:y2] = image[x1:x2,y1:y2]
 
-            rect = mpatches.Rectangle((minc, minr), sidec, sider,
-                                      fill=False, edgecolor='red', linewidth=2)
-            ax.add_patch(rect)
 
-print("counter", counter)
+
+# cv2.imwrite('chintan_proce.bmp',mask )
+# print("counter", counter)
+
+# cv2.imshow("MARKED", mask)
+# cv2.waitKey(0)
+#
+plt.show()
+print "no. of cells",len(contour_list)
+
+for i in range(0, len(contour_list)):
+    a = (contour_list[i][0][0],contour_list[i][0][1])
+    b = (contour_list[i][1][0], contour_list[i][1][1])
+    print a, b
+
+    cv2.rectangle(image_label_overlay,a,b,(0,255,0),2)
+
+plt.subplot(111), plt.imshow(image_label_overlay)
+plt.title('Phase Difference'), plt.xticks([]), plt.yticks([])
 plt.show()
