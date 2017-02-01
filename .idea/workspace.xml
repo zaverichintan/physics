@@ -1,48 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="0410e474-9371-4ada-9e43-85c7273261f2" name="Default" comment="">
-      <change type="DELETED" beforePath="$PROJECT_DIR$/3dimage.py" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/as" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/background_subtractor.py" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/chintan.bmp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/chintan_proce.bmp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/circularity.py" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/compare.py" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/contour_watershed.py" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/data_manu.py" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/data_manu_with_ada.py" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/data_trial.py" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/deployable.py" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/diff_after_thr.png" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/diff_with_unwrapp.png" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/find_shapes.py" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/image_open.py" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/neural.py" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/otsu.py" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/outfile.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/phase_map.py" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/phase_map_2.py" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/phase_map_api.py" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/random_walker_seg.py" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/rawImage.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/simple_fixed_thresh_phase_map.py" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/tensor_try.py" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/thresholding_scikit_image.py" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/tree.dot" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/tree.png" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/tree1.png" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/tree2.png" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/tree3.png" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/tree4.png" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/tree5.png" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/trial/shoe.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/try.py" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/try3.py" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/try4.py" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/watershed.py" afterPath="" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/workspace.xml" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
-    </list>
+    <list default="true" id="0410e474-9371-4ada-9e43-85c7273261f2" name="Default" comment="" />
     <list id="51d546d6-1344-4d5a-8d89-df48e00408a8" name="Rejected commit: Default" comment="Changed data - removed #367 line of data&#10;Achieved - 53.107 accuracy &#10;" />
     <ignored path="physics.iws" />
     <ignored path=".idea/workspace.xml" />
@@ -89,8 +48,8 @@
       <file leaf-file-name="find_shapes.py" pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/image_manipulation/main/find_shapes.py">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="291">
-              <caret line="162" column="0" selection-start-line="162" selection-start-column="0" selection-end-line="162" selection-end-column="0" />
+            <state relative-caret-position="276">
+              <caret line="161" column="0" selection-start-line="161" selection-start-column="0" selection-end-line="161" selection-end-column="0" />
               <folding>
                 <element signature="e#2941#3007#0" expanded="false" />
               </folding>
@@ -641,7 +600,14 @@
       <option name="project" value="LOCAL" />
       <updated>1482775463487</updated>
     </task>
-    <option name="localTasksCounter" value="16" />
+    <task id="LOCAL-00016" summary="File tree changed.">
+      <created>1485949989479</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1485949989479</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="TestHistory">
@@ -744,7 +710,8 @@
     <MESSAGE value="Reading image from an URL and performing the image processing.&#10;" />
     <MESSAGE value="Added adaboost for machine learning.&#10;Simple thresholding done and  trying to remove background using scikit image.&#10;Finding regions out of image." />
     <MESSAGE value="Corner regions removed" />
-    <option name="LAST_COMMIT_MESSAGE" value="Corner regions removed" />
+    <MESSAGE value="File tree changed." />
+    <option name="LAST_COMMIT_MESSAGE" value="File tree changed." />
     <option name="OPTIMIZE_IMPORTS_BEFORE_PROJECT_COMMIT" value="true" />
     <option name="REFORMAT_BEFORE_PROJECT_COMMIT" value="true" />
     <option name="REARRANGE_BEFORE_PROJECT_COMMIT" value="true" />
@@ -1079,8 +1046,8 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/image_manipulation/main/find_shapes.py">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="291">
-          <caret line="162" column="0" selection-start-line="162" selection-start-column="0" selection-end-line="162" selection-end-column="0" />
+        <state relative-caret-position="276">
+          <caret line="161" column="0" selection-start-line="161" selection-start-column="0" selection-end-line="161" selection-end-column="0" />
           <folding>
             <element signature="e#2941#3007#0" expanded="false" />
           </folding>
