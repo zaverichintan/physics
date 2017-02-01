@@ -1,13 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
-  <component name="BookmarkManager">
-    <bookmark url="file://$PROJECT_DIR$/find_shapes.py" line="130" mnemonic="9" />
-  </component>
   <component name="ChangeListManager">
     <list default="true" id="0410e474-9371-4ada-9e43-85c7273261f2" name="Default" comment="">
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/images/adv/phasemaps/diff_with_unwrapp-7.png" afterPath="$PROJECT_DIR$/images/adv/phasemaps/diff_with_unwrapp-7.png" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/find_shapes.py" afterPath="$PROJECT_DIR$/find_shapes.py" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/image_open.py" afterPath="$PROJECT_DIR$/image_open.py" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/3dimage.py" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/as" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/background_subtractor.py" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/chintan.bmp" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/chintan_proce.bmp" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/circularity.py" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/compare.py" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/contour_watershed.py" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/data_manu.py" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/data_manu_with_ada.py" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/data_trial.py" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/deployable.py" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/diff_after_thr.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/diff_with_unwrapp.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/find_shapes.py" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/image_open.py" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/neural.py" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/otsu.py" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/outfile.jpg" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/phase_map.py" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/phase_map_2.py" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/phase_map_api.py" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/random_walker_seg.py" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/rawImage.jpg" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/simple_fixed_thresh_phase_map.py" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/tensor_try.py" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/thresholding_scikit_image.py" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/tree.dot" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/tree.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/tree1.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/tree2.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/tree3.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/tree4.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/tree5.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/trial/shoe.jpg" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/try.py" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/try3.py" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/try4.py" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/watershed.py" afterPath="" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/workspace.xml" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
     </list>
     <list id="51d546d6-1344-4d5a-8d89-df48e00408a8" name="Rejected commit: Default" comment="Changed data - removed #367 line of data&#10;Achieved - 53.107 accuracy &#10;" />
     <ignored path="physics.iws" />
@@ -28,75 +62,39 @@
   </component>
   <component name="FileEditorManager">
     <leaf SIDE_TABS_SIZE_LIMIT_KEY="300">
-      <file leaf-file-name="find_shapes.py" pinned="false" current-in-tab="true">
-        <entry file="file://$PROJECT_DIR$/find_shapes.py">
+      <file leaf-file-name="phase_map.py" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/image_manipulation/main/phase_map.py">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="187">
-              <caret line="144" column="0" selection-start-line="144" selection-start-column="0" selection-end-line="144" selection-end-column="0" />
+            <state relative-caret-position="285">
+              <caret line="57" column="24" selection-start-line="57" selection-start-column="24" selection-end-line="57" selection-end-column="24" />
               <folding>
                 <element signature="e#0#10#0" expanded="true" />
-                <element signature="e#1199#1234#0" expanded="false" />
-                <element signature="e#1269#1304#0" expanded="false" />
-                <element signature="e#1356#1391#0" expanded="false" />
-                <element signature="e#1441#1476#0" expanded="false" />
               </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file leaf-file-name="otsu.py" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/otsu.py">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="180">
-              <caret line="22" column="11" selection-start-line="22" selection-start-column="11" selection-end-line="22" selection-end-column="11" />
-              <folding />
             </state>
           </provider>
         </entry>
       </file>
       <file leaf-file-name="image_open.py" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/image_open.py">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="150">
-              <caret line="11" column="0" selection-start-line="11" selection-start-column="0" selection-end-line="11" selection-end-column="37" />
-              <folding />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file leaf-file-name="phase_map.py" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/phase_map.py">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="240">
-              <caret line="215" column="0" selection-start-line="215" selection-start-column="0" selection-end-line="215" selection-end-column="0" />
-              <folding />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file leaf-file-name="phase_map_2.py" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/phase_map_2.py">
+        <entry file="file://$PROJECT_DIR$/image_manipulation/main/image_open.py">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="0">
               <caret line="0" column="0" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
               <folding>
                 <element signature="e#0#10#0" expanded="true" />
-                <element signature="e#192#216#0" expanded="false" />
-                <element signature="e#1874#1895#0" expanded="false" />
-                <element signature="e#4156#4167#0" expanded="false" />
-                <element signature="e#4522#4548#0" expanded="false" />
-                <element signature="e#4893#4989#0" expanded="false" />
-                <element signature="e#5027#5136#0" expanded="false" />
-                <element signature="e#5286#5310#0" expanded="false" />
               </folding>
             </state>
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="diff_after_thr.png" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/diff_after_thr.png">
-          <provider selected="true" editor-type-id="images">
-            <state />
+      <file leaf-file-name="find_shapes.py" pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/image_manipulation/main/find_shapes.py">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="291">
+              <caret line="162" column="0" selection-start-line="162" selection-start-column="0" selection-end-line="162" selection-end-column="0" />
+              <folding>
+                <element signature="e#2941#3007#0" expanded="false" />
+              </folding>
+            </state>
           </provider>
         </entry>
       </file>
@@ -143,7 +141,6 @@
         <option value="$PROJECT_DIR$/simple_fixed_thresh_phase_map.py" />
         <option value="$PROJECT_DIR$/thresholding_scikit_image.py" />
         <option value="$PROJECT_DIR$/contour_watershed.py" />
-        <option value="$PROJECT_DIR$/phase_map.py" />
         <option value="$PROJECT_DIR$/background_subtractor.py" />
         <option value="$PROJECT_DIR$/random_walker_seg.py" />
         <option value="$PROJECT_DIR$/otsu.py" />
@@ -154,6 +151,11 @@
         <option value="$PROJECT_DIR$/deployable.py" />
         <option value="$PROJECT_DIR$/image_open.py" />
         <option value="$PROJECT_DIR$/find_shapes.py" />
+        <option value="$PROJECT_DIR$/phase_map.py" />
+        <option value="$PROJECT_DIR$/fft_try.py" />
+        <option value="$PROJECT_DIR$/image_manipulation/main/phase_map.py" />
+        <option value="$PROJECT_DIR$/image_manipulation/main/image_open.py" />
+        <option value="$PROJECT_DIR$/image_manipulation/main/find_shapes.py" />
       </list>
     </option>
   </component>
@@ -226,6 +228,38 @@
               <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.PsiDirectoryNode" />
             </PATH_ELEMENT>
           </PATH>
+          <PATH>
+            <PATH_ELEMENT>
+              <option name="myItemId" value="physics" />
+              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.ProjectViewProjectNode" />
+            </PATH_ELEMENT>
+            <PATH_ELEMENT>
+              <option name="myItemId" value="physics" />
+              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.PsiDirectoryNode" />
+            </PATH_ELEMENT>
+            <PATH_ELEMENT>
+              <option name="myItemId" value="image_manipulation" />
+              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.PsiDirectoryNode" />
+            </PATH_ELEMENT>
+          </PATH>
+          <PATH>
+            <PATH_ELEMENT>
+              <option name="myItemId" value="physics" />
+              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.ProjectViewProjectNode" />
+            </PATH_ELEMENT>
+            <PATH_ELEMENT>
+              <option name="myItemId" value="physics" />
+              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.PsiDirectoryNode" />
+            </PATH_ELEMENT>
+            <PATH_ELEMENT>
+              <option name="myItemId" value="image_manipulation" />
+              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.PsiDirectoryNode" />
+            </PATH_ELEMENT>
+            <PATH_ELEMENT>
+              <option name="myItemId" value="main" />
+              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.PsiDirectoryNode" />
+            </PATH_ELEMENT>
+          </PATH>
         </subPane>
       </pane>
       <pane id="Scope">
@@ -248,7 +282,7 @@
       <recent name="$PROJECT_DIR$" />
     </key>
   </component>
-  <component name="RunManager" selected="Python.find_shapes">
+  <component name="RunManager" selected="Python.find_shapes (1)">
     <configuration default="false" name="find_shapes" type="PythonConfigurationType" factoryName="Python" temporary="true">
       <option name="INTERPRETER_OPTIONS" value="" />
       <option name="PARENT_ENVS" value="true" />
@@ -266,7 +300,7 @@
       <option name="SHOW_COMMAND_LINE" value="false" />
       <method />
     </configuration>
-    <configuration default="false" name="image_open" type="PythonConfigurationType" factoryName="Python" temporary="true">
+    <configuration default="false" name="phase_map" type="PythonConfigurationType" factoryName="Python" temporary="true">
       <option name="INTERPRETER_OPTIONS" value="" />
       <option name="PARENT_ENVS" value="true" />
       <envs>
@@ -278,12 +312,12 @@
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <module name="physics" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/image_open.py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/phase_map.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <method />
     </configuration>
-    <configuration default="false" name="simple_fixed_thresh_phase_map" type="PythonConfigurationType" factoryName="Python" temporary="true">
+    <configuration default="false" name="fft_try" type="PythonConfigurationType" factoryName="Python" temporary="true">
       <option name="INTERPRETER_OPTIONS" value="" />
       <option name="PARENT_ENVS" value="true" />
       <envs>
@@ -295,41 +329,41 @@
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <module name="physics" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/simple_fixed_thresh_phase_map.py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/fft_try.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <method />
     </configuration>
-    <configuration default="false" name="thresholding_scikit_image" type="PythonConfigurationType" factoryName="Python" temporary="true">
+    <configuration default="false" name="phase_map (1)" type="PythonConfigurationType" factoryName="Python" temporary="true">
       <option name="INTERPRETER_OPTIONS" value="" />
       <option name="PARENT_ENVS" value="true" />
       <envs>
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/image_manipulation/main" />
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <module name="physics" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/thresholding_scikit_image.py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/image_manipulation/main/phase_map.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <method />
     </configuration>
-    <configuration default="false" name="otsu" type="PythonConfigurationType" factoryName="Python" temporary="true">
+    <configuration default="false" name="find_shapes (1)" type="PythonConfigurationType" factoryName="Python" temporary="true">
       <option name="INTERPRETER_OPTIONS" value="" />
       <option name="PARENT_ENVS" value="true" />
       <envs>
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/image_manipulation/main" />
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <module name="physics" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/otsu.py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/image_manipulation/main/find_shapes.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <method />
@@ -470,18 +504,18 @@
     </configuration>
     <list size="5">
       <item index="0" class="java.lang.String" itemvalue="Python.find_shapes" />
-      <item index="1" class="java.lang.String" itemvalue="Python.image_open" />
-      <item index="2" class="java.lang.String" itemvalue="Python.simple_fixed_thresh_phase_map" />
-      <item index="3" class="java.lang.String" itemvalue="Python.thresholding_scikit_image" />
-      <item index="4" class="java.lang.String" itemvalue="Python.otsu" />
+      <item index="1" class="java.lang.String" itemvalue="Python.phase_map" />
+      <item index="2" class="java.lang.String" itemvalue="Python.fft_try" />
+      <item index="3" class="java.lang.String" itemvalue="Python.phase_map (1)" />
+      <item index="4" class="java.lang.String" itemvalue="Python.find_shapes (1)" />
     </list>
     <recent_temporary>
       <list size="5">
-        <item index="0" class="java.lang.String" itemvalue="Python.find_shapes" />
-        <item index="1" class="java.lang.String" itemvalue="Python.otsu" />
-        <item index="2" class="java.lang.String" itemvalue="Python.thresholding_scikit_image" />
-        <item index="3" class="java.lang.String" itemvalue="Python.simple_fixed_thresh_phase_map" />
-        <item index="4" class="java.lang.String" itemvalue="Python.image_open" />
+        <item index="0" class="java.lang.String" itemvalue="Python.find_shapes (1)" />
+        <item index="1" class="java.lang.String" itemvalue="Python.phase_map (1)" />
+        <item index="2" class="java.lang.String" itemvalue="Python.fft_try" />
+        <item index="3" class="java.lang.String" itemvalue="Python.phase_map" />
+        <item index="4" class="java.lang.String" itemvalue="Python.find_shapes" />
       </list>
     </recent_temporary>
   </component>
@@ -641,14 +675,14 @@
   </component>
   <component name="ToolWindowManager">
     <frame x="57" y="24" width="1863" height="1056" extended-state="6" />
-    <editor active="false" />
+    <editor active="true" />
     <layout>
       <window_info id="Project" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" show_stripe_button="true" weight="0.24959743" sideWeight="0.5" order="0" side_tool="false" content_ui="combo" />
       <window_info id="TODO" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="6" side_tool="false" content_ui="tabs" />
       <window_info id="Event Log" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="8" side_tool="true" content_ui="tabs" />
       <window_info id="Version Control" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.32925585" sideWeight="0.5" order="11" side_tool="false" content_ui="tabs" />
       <window_info id="Python Console" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.21100917" sideWeight="0.5" order="9" side_tool="false" content_ui="tabs" />
-      <window_info id="Run" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.4271152" sideWeight="0.5" order="2" side_tool="false" content_ui="tabs" />
+      <window_info id="Run" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" show_stripe_button="true" weight="0.4271152" sideWeight="0.5" order="2" side_tool="false" content_ui="tabs" />
       <window_info id="Structure" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.24959743" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
       <window_info id="Terminal" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.19164118" sideWeight="0.5" order="10" side_tool="false" content_ui="tabs" />
       <window_info id="Favorites" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="2" side_tool="true" content_ui="tabs" />
@@ -717,28 +751,11 @@
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
-      <option name="time" value="5" />
+      <option name="time" value="6" />
     </breakpoint-manager>
     <watches-manager />
   </component>
   <component name="editorHistoryManager">
-    <entry file="file://$PROJECT_DIR$/images/adv/phasemaps/diff_with_unwrapp-3.png" />
-    <entry file="file://$PROJECT_DIR$/images/adv/phasemaps/diff_with_unwrapp-5.png" />
-    <entry file="file://$PROJECT_DIR$/images/malaria/negative/1.bmp">
-      <provider selected="true" editor-type-id="images">
-        <state />
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/images/malaria/positive/1.bmp">
-      <provider selected="true" editor-type-id="images">
-        <state />
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/images/c2.bmp">
-      <provider selected="true" editor-type-id="images">
-        <state />
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/try3.py">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="15">
@@ -953,7 +970,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="465">
           <caret line="31" column="0" selection-start-line="31" selection-start-column="0" selection-end-line="31" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -961,16 +977,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="15">
           <caret line="61" column="0" selection-start-line="61" selection-start-column="0" selection-end-line="61" selection-end-column="0" />
-          <folding>
-            <element signature="e#0#10#0" expanded="false" />
-            <element signature="e#192#216#0" expanded="false" />
-            <element signature="e#1872#1893#0" expanded="false" />
-            <element signature="e#4144#4155#0" expanded="false" />
-            <element signature="e#4510#4536#0" expanded="false" />
-            <element signature="e#4881#4977#0" expanded="false" />
-            <element signature="e#5015#5124#0" expanded="false" />
-            <element signature="e#5274#5298#0" expanded="false" />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -979,28 +985,11 @@
         <state />
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/phase_map.py">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="240">
-          <caret line="215" column="0" selection-start-line="215" selection-start-column="0" selection-end-line="215" selection-end-column="0" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/phase_map_2.py">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="0">
           <caret line="0" column="0" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-          <folding>
-            <element signature="e#0#10#0" expanded="true" />
-            <element signature="e#192#216#0" expanded="false" />
-            <element signature="e#1874#1895#0" expanded="false" />
-            <element signature="e#4156#4167#0" expanded="false" />
-            <element signature="e#4522#4548#0" expanded="false" />
-            <element signature="e#4893#4989#0" expanded="false" />
-            <element signature="e#5027#5136#0" expanded="false" />
-            <element signature="e#5286#5310#0" expanded="false" />
-          </folding>
+          <folding />
         </state>
       </provider>
     </entry>
@@ -1008,7 +997,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="367">
           <caret line="184" column="55" selection-start-line="184" selection-start-column="55" selection-end-line="184" selection-end-column="55" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -1016,14 +1004,29 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="502">
           <caret line="70" column="0" selection-start-line="0" selection-start-column="0" selection-end-line="70" selection-end-column="0" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/fft_try.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="502">
+          <caret line="41" column="0" selection-start-line="41" selection-start-column="0" selection-end-line="41" selection-end-column="0" />
           <folding />
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/image_open.py">
+    <entry file="file://$PROJECT_DIR$/phase_map.py">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="150">
-          <caret line="11" column="0" selection-start-line="11" selection-start-column="0" selection-end-line="11" selection-end-column="37" />
+        <state relative-caret-position="15">
+          <caret line="94" column="0" selection-start-line="94" selection-start-column="0" selection-end-line="94" selection-end-column="3" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/find_shapes.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="861">
+          <caret line="172" column="0" selection-start-line="172" selection-start-column="0" selection-end-line="172" selection-end-column="0" />
           <folding />
         </state>
       </provider>
@@ -1036,16 +1039,50 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/find_shapes.py">
+    <entry file="file://$PROJECT_DIR$/image_open.py">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="187">
-          <caret line="144" column="0" selection-start-line="144" selection-start-column="0" selection-end-line="144" selection-end-column="0" />
+        <state relative-caret-position="0">
+          <caret line="0" column="0" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/image_manipulation/main/phase_map_2.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="0">
+          <caret line="0" column="0" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
           <folding>
             <element signature="e#0#10#0" expanded="true" />
-            <element signature="e#1199#1234#0" expanded="false" />
-            <element signature="e#1269#1304#0" expanded="false" />
-            <element signature="e#1356#1391#0" expanded="false" />
-            <element signature="e#1441#1476#0" expanded="false" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/image_manipulation/main/phase_map.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="285">
+          <caret line="57" column="24" selection-start-line="57" selection-start-column="24" selection-end-line="57" selection-end-column="24" />
+          <folding>
+            <element signature="e#0#10#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/image_manipulation/main/image_open.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="0">
+          <caret line="0" column="0" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
+          <folding>
+            <element signature="e#0#10#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/image_manipulation/main/find_shapes.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="291">
+          <caret line="162" column="0" selection-start-line="162" selection-start-column="0" selection-end-line="162" selection-end-column="0" />
+          <folding>
+            <element signature="e#2941#3007#0" expanded="false" />
           </folding>
         </state>
       </provider>
