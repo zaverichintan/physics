@@ -1,7 +1,7 @@
 import cv2
+import numpy as np
 from matplotlib import pyplot as plt
 from skimage.restoration import unwrap_phase
-import numpy as np
 
 globvar_avg = 0
 
@@ -53,9 +53,9 @@ image_num = '7'
 
 
 # reading image
-img = cv2.imread('../../images/adv/' + image_num + '.bmp', 0)
+img = cv2.imread('../images/adv/' + image_num + '.bmp', 0)
 # print "image", img.shape
-ref = cv2.imread('../../images/r2.bmp', 0)
+ref = cv2.imread('../images/r2.bmp', 0)
 # ref = cv2.imread('images/malaria/positive/r1.bmp', 0)
 
 dft = cv2.dft(np.float32(img), flags=cv2.DFT_COMPLEX_OUTPUT)
@@ -68,7 +68,7 @@ magnitude_spectrum = 20 * np.log(np.abs(fshift))
 
 rows, cols = img.shape
 crow = 176
-ccol = 324
+ccol = 318
 # crow = 308
 # ccol = 388
 

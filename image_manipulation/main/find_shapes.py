@@ -1,5 +1,6 @@
+import math
+
 import cv2
-import matplotlib.patches as mpatches
 import matplotlib.pyplot as plt
 import numpy as np
 from skimage.color import label2rgb
@@ -8,9 +9,18 @@ from skimage.measure import label
 from skimage.measure import regionprops
 from skimage.morphology import closing, square
 from skimage.segmentation import clear_border
-import scipy
-# np.set_printoptions(threshold=np.nan)
+
+np.set_printoptions(threshold=np.nan)
 image = cv2.imread('../../old_image/diff_with_unwrapp.png', 0)
+# image = cv2.imread('diff_with_unwrapp.png', 0)
+
+image = image / 1.
+
+plt.subplot(111), plt.imshow(image)
+plt.title('Phase Difference'), plt.xticks([]), plt.yticks([])
+plt.show()
+
+
 
 rows, cols = image.shape
 mask = np.zeros((rows, cols), np.uint8)
@@ -50,6 +60,7 @@ for region in regionprops(label_image):
             continue
         if ( x2 > image.shape[1] -5 ):
             print "corner"
+
             continue
         if (y2 >image.shape[0] - 5):
             print "corner"
@@ -90,6 +101,10 @@ for i in range(0, len(contour_list)):
     print a, b
 
     cv2.rectangle(image_label_overlay,a,b,(0,255,0),2)
+
+cv2.imshow("Before", image_label_overlay)
+cv2.waitKey(0)
+
 counter = 0
 
 ############ Feature extraction##################
@@ -97,17 +112,16 @@ counter = 0
 lam = 0.635e-6
 # Refractive index
 Dn = 1 #or 0.1
-####################################################### doubt here
 
 
 # MAgnification
 Mag = 40
 # Area of pixel
-Apixel = 3.2e-6*3.2e-6/Mag * Mag
+Apixel = 3.2e-6 * 3.2e-6 / (Mag * Mag)
 
 no_of_pixels = 0
 phase = 0
-factor =  lam / (2  * np.pi * Dn);
+factor = lam / (2 * np.pi * Dn)
 
 rows, cols = image.shape
 mask = np.zeros((rows, cols, 1), np.uint8)
@@ -115,6 +129,7 @@ mask = np.zeros((rows, cols, 1), np.uint8)
 import json
 parameters = []
 
+image = image / 255.
 
 for i in range(0,len(contour_list)):
     max_thickness = 0
@@ -123,49 +138,83 @@ for i in range(0,len(contour_list)):
 
     b_min, b_max = min(a[0],b[0]) ,max(a[0],b[0]) #y1, y2
     a_min, a_max = min(a[1],b[1]) ,max(a[1],b[1]) #x1, x2
-    #
-    # print a_min, a_max
-    # print b_min, b_max
-    #
+
+    print a_min, a_max
+    print b_min, b_max
+
     for j in range(a_min, a_max):
         for k in range(b_min, b_max):
             if(image[j][k] > 0):
-                # print j,k,"value: ",image[j][k]
                 no_of_pixels = no_of_pixels + 1
-                phase += image[j][k]
+                phase = phase + image[j][k]
                 mask[j][k] = image[j][k]
 
+    print "no", i, "no of pixel", no_of_pixels, "Usr-", a_min, b_min, a_max, b_max
+    print "no", i, "phase", phase, "Usr-", a_min, b_min, a_max, b_max
 
     volume = phase * factor * Apixel
     area_projected = no_of_pixels * Apixel
     dia = 2 * np.sqrt(area_projected / np.pi)
+    ROI = image[a_min:a_max, b_min:b_max]
+    max_thickness = np.max(ROI)
+    mean_thickness = float(np.average(ROI))
+    std_thickness = float(ROI.std())
+    gradientx, gradienty = np.gradient(ROI * factor, 4.65e-6 / Mag)
+    gradientx = gradientx * gradientx
+    gradienty = gradienty * gradienty
+    g1 = np.sqrt(1 + gradientx + gradienty)
+    CSA = Apixel * sum(sum(g1))
+    SA = area_projected + CSA
 
-    skewness = scipy.stats.skew(image[a_min : b_min,a_max : b_max])
-    kurtosis = scipy.stats.kurtosis(image[a_min : b_min,a_max : b_max])
-    std_thickness = np.std(image[a_min : b_min,a_max : b_max], ddof=1)
+    sphericity = math.pow(np.pi, 0.33333)
+    sphericity = (sphericity * math.pow((6 * volume), 0.666666)) / SA
 
-    max_thickness = image[a_min:a_max,b_min:b_max].max()
+    a = 0
+    if (no_of_pixels > 500):
+        a = a + max_thickness
+        parameters.append(
+            {"Cell Number": i, "No of pixels:": no_of_pixels, "Volume": volume, "Area": area_projected,
+             "Diameter": dia, "Standard Dev thickness": std_thickness, "Mean thickness": mean_thickness,
+             "Max thickness": a, "CSA": CSA, "SA": SA, "Sphericity": sphericity})
 
-    mean_thickness = np.average(image[a_min:a_max,b_min:b_max])
-    gradient = np.gradient(image[a_min:a_max, b_min:b_max])
+    #
+    # mout(ridx,1)=ff;
+    # mout(ridx,2)=dia*1e6;
+    # mout(ridx,3)=m_ht*1e6;
+    # mout(ridx,4)=max_ht*1e6;
+    # mout(ridx,5)=std_ht*1e6;
+    # mout(ridx,6)=CV_ht;
+    # mout(ridx,7)=PA*1e12;
+    # mout(ridx,8)=CSA*1e12;
+    # mout(ridx,9)=SA*1e12;
+    # mout(ridx,10)=vol1*1e18;
+    # mout(ridx,11)=ratio_PA_vol*1e-6;
+    # mout(ridx,12)=SA*1e-7/vol1;
+    # mout(ridx,13)=eccn;
+    # mout(ridx,14)=Sphericity;
+    # mout(ridx,15)=skewness_ht;
+    # mout(ridx,16)=kurtosis_ht;
 
-    # curved_surface_area =
+    no_of_pixels = 0  # clear
+    phase = 0  # clear
+
+json_params = json.dumps(parameters, sort_keys=True)
+
+import pprint
+
+pp = pprint.PrettyPrinter(indent=4)
+project_info = json.loads(json_params)
+pp.pprint(project_info)
+
+# print json_params
 
 
-    if (no_of_pixels > 5000 ):
-        # print "ROI", "True", "Region: " , i, "No of pixels:", no_of_pixels, "Volume", volume, "Area", area_projected, "Diameter", dia
-        # print "Skew", skewness , "kurt", kurtosis, \
-        print "Max thickness",max_thickness, "mean thickness", mean_thickness
-
-        parameters.append({i:{"No of pixels:": no_of_pixels, "Volume": volume, "Area": area_projected, "Diameter":dia}})
-
-
-print(json.dumps(parameters, sort_keys=True));
-
-
-cv2.imshow("Masked", mask )
+mask = mask * 255.
+cv2.imshow("Masked", mask)
 cv2.waitKey(0)
-# #
-# plt.subplot(111), plt.imshow(image_label_overlay)
-# plt.title('Phase Difference'), plt.xticks([]), plt.yticks([])
-# plt.show()
+
+
+# Some values
+# std dev - 0.03  -  0.06
+# volu 4.4 - 11.2
+# area projected 3.5  -  6.2 e-11

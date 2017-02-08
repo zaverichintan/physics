@@ -1,24 +1,31 @@
 import cv2
+import numpy as np
 from matplotlib import pyplot as plt
 from skimage.restoration import unwrap_phase
-import numpy as np
-from skimage.filters import threshold_otsu
 
 globvar_avg = 0
 
-image_num = '21'
-
-
-# reading image form url
-# req = urllib.urlopen('http://olbx.in/physics/8.bmp')
-# arr = np.asarray(bytearray(req.read()), dtype=np.uint8)
-# img = cv2.imdecode(arr,0) # 'load it as it is'
+image_num = '8'
 
 # reading image
-img = cv2.imread('images/adv/' + image_num + '.bmp', 0)
-# print "image", img.shape
-ref = cv2.imread('images/r2.bmp', 0)
-# ref = cv2.imread('images/malaria/positive/r1.bmp', 0)
+img = cv2.imread('../../images/08-02-2017/' + image_num + '.bmp', 0)
+ref = cv2.imread('../../images/08-02-2017/ref.bmp', 0)
+
+# image_num = '4'
+
+# reading image
+# img = cv2.imread('../../images/Haemoglobin/16.4Hb/a' + image_num + '.bmp', 0)
+# ref = cv2.imread('../../images/Haemoglobin/16.4Hb/r' + image_num + '.bmp', 0)
+
+
+# image_num = '7'
+
+#
+# # reading image
+# img = cv2.imread('../../images/adv/' + image_num + '.bmp', 0)
+# ref = cv2.imread('../../images/r2.bmp', 0)
+
+
 
 dft = cv2.dft(np.float32(img), flags=cv2.DFT_COMPLEX_OUTPUT)
 dft_shift = np.fft.fftshift(dft)
@@ -29,13 +36,17 @@ fshift = np.fft.fftshift(f)
 magnitude_spectrum = 20 * np.log(np.abs(fshift))
 
 rows, cols = img.shape
-crow = 172
-ccol = 320
+
+# crow = 238
+# ccol = 517
+
+crow = 223
+ccol = 654
 
 # create a mask first, center square is 1, remaining all zeros
 mask = np.zeros((rows, cols, 1), np.uint8)
 
-cv2.circle(mask, (ccol, crow), 30, 1, thickness=-1)
+cv2.circle(mask, (ccol, crow), 90, 1, thickness=-1)
 
 # apply mask and inverse DFT
 fshift = dft_shift * mask
@@ -52,13 +63,13 @@ plt.title('Input Image'), plt.xticks([]), plt.yticks([])
 plt.subplot(222), plt.imshow(magnitude_spectrum, cmap='gray')
 plt.title('FFT image'), plt.xticks([]), plt.yticks([])
 
-plt.subplot(223), plt.imshow(fshift_mag, cmap='gray')
+plt.subplot(223), plt.imshow(img_back_mag, cmap='gray')
 plt.title('Output image'), plt.xticks([]), plt.yticks([])
 
 plt.subplot(224), plt.imshow(img_phase_var, cmap='gray')
 plt.title('Phase image'), plt.xticks([]), plt.yticks([])
 
-# plt.show()
+plt.show()
 
 # for refernece
 dft = cv2.dft(np.float32(ref), flags=cv2.DFT_COMPLEX_OUTPUT)
@@ -71,12 +82,15 @@ f = np.fft.fft2(ref)
 fshift = np.fft.fftshift(f)
 magnitude_spectrum = 20 * np.log(np.abs(fshift))
 
-crow = 172
-ccol = 320
+# crow = 238
+# ccol = 517
+# crow = 170
+# ccol = 324
+#
 
 # create a mask first, center square is 1, remaining all zeros
 mask = np.zeros((rows, cols, 1), np.uint8)
-cv2.circle(mask, (ccol, crow), 30, 1, thickness=-1)
+cv2.circle(mask, (ccol, crow), 90, 1, thickness=-1)
 
 # apply mask and inverse DFT
 fshift = dft_shift * mask
@@ -94,13 +108,13 @@ plt.title('Input Image'), plt.xticks([]), plt.yticks([])
 plt.subplot(222), plt.imshow(magnitude_spectrum, cmap='gray')
 plt.title('FFT image'), plt.xticks([]), plt.yticks([])
 
-plt.subplot(223), plt.imshow(fshift_mag, cmap='gray')
+plt.subplot(223), plt.imshow(ref_back_mag, cmap='gray')
 plt.title('Output image'), plt.xticks([]), plt.yticks([])
 
 plt.subplot(224), plt.imshow(ref_phase_var, cmap='gray')
 plt.title('Phase image'), plt.xticks([]), plt.yticks([])
 
-# plt.show()
+plt.show()
 
 diff = []
 diff1 = []
@@ -211,7 +225,7 @@ min_diff3 = diff3.min()
 print "min3 ",  min_diff3
 diff3 = np.subtract(diff3, min_diff3 )
 
-a = 2.1
+a = 3.2
 
 local_avg3 = np.average(diff3) * a
 print "avg 3 ", local_avg3
@@ -225,8 +239,6 @@ for i in range(0, len(diff3)):
 plt.subplot(211), plt.imshow(diff1)
 plt.subplot(212), plt.imshow(diff2)
 
-
-
 #
 res = np.float32(diff3)
 max_diff = np.max(diff3)
@@ -236,20 +248,10 @@ res = res * scaling_factor
 # cv2.imwrite('images/adv/phasemaps/diff_with_unwrapp-' + image_num + '.png', diff3)
 cv2.imwrite('diff_with_unwrapp.png', res)
 
-# plt.pcolormesh(diff)
+plt.subplot(111), plt.imshow(diff3)
+# plt.pcolormesh(img)
 # plt.colorbar()
+
 plt.title('Phase Difference'), plt.xticks([]), plt.yticks([])
 plt.show()
-
-plt.subplot(111), plt.imshow(diff3, cmap='gray')
-plt.title('Phase Difference'), plt.xticks([]), plt.yticks([])
-plt.show()
-
-
-#
-# np_diff3 = x = np.array(diff3, dtype=np.float)
-# grad_diff3 = np.gradient(np_diff3)
-#
-# cv2.imshow("gradient", grad_diff3)
-# cv2.waitKey(0)
 
