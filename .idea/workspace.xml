@@ -2,18 +2,7 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="0410e474-9371-4ada-9e43-85c7273261f2" name="Default" comment="">
-      <change type="DELETED" beforePath="$PROJECT_DIR$/data/data_new_pred.csv" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/data/healthy_full_Chintan.xlsx" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/data/malaria_full_chintan.xls" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/data/mixed_data.xls" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/data/mixed_data_final_input.csv" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/data/mixed_data_final_output.csv" afterPath="" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/workspace.xml" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/deployable/deployable.py" afterPath="$PROJECT_DIR$/deployable/deployable.py" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/image_manipulation/main/find_shapes.py" afterPath="$PROJECT_DIR$/image_manipulation/main/find_shapes.py" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/image_manipulation/main/image_open.py" afterPath="$PROJECT_DIR$/image_manipulation/main/image_open.py" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/image_manipulation/main/phase_map.py" afterPath="$PROJECT_DIR$/image_manipulation/main/phase_map.py" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/image_manipulation/main/phase_map_2.py" afterPath="$PROJECT_DIR$/image_manipulation/main/phase_map_2.py" />
     </list>
     <list id="51d546d6-1344-4d5a-8d89-df48e00408a8" name="Rejected commit: Default" comment="Changed data - removed #367 line of data&#10;Achieved - 53.107 accuracy &#10;" />
     <ignored path="physics.iws" />
@@ -39,9 +28,7 @@
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="29">
               <caret line="32" column="10" selection-start-line="32" selection-start-column="10" selection-end-line="32" selection-end-column="10" />
-              <folding>
-                <element signature="e#0#10#0" expanded="true" />
-              </folding>
+              <folding />
             </state>
           </provider>
         </entry>
@@ -50,7 +37,7 @@
         <entry file="file://$PROJECT_DIR$/image_manipulation/main/phase_map_2.py">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="825">
-              <caret line="252" column="0" selection-start-line="252" selection-start-column="0" selection-end-line="260" selection-end-column="0" />
+              <caret line="248" column="0" selection-start-line="248" selection-start-column="0" selection-end-line="256" selection-end-column="0" />
               <folding />
             </state>
           </provider>
@@ -72,10 +59,8 @@
         <entry file="file://$PROJECT_DIR$/image_manipulation/main/find_shapes.py">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="240">
-              <caret line="131" column="34" selection-start-line="131" selection-start-column="34" selection-end-line="131" selection-end-column="34" />
-              <folding>
-                <element signature="e#0#11#0" expanded="true" />
-              </folding>
+              <caret line="119" column="38" selection-start-line="119" selection-start-column="38" selection-end-line="119" selection-end-column="38" />
+              <folding />
             </state>
           </provider>
         </entry>
@@ -84,24 +69,23 @@
         <entry file="file://$PROJECT_DIR$/deployable/deployable.py">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="36">
-              <caret line="367" column="43" selection-start-line="367" selection-start-column="43" selection-end-line="367" selection-end-column="43" />
+              <caret line="358" column="43" selection-start-line="358" selection-start-column="43" selection-end-line="358" selection-end-column="43" />
               <folding>
-                <element signature="e#0#11#0" expanded="true" />
-                <element signature="e#1837#1849#0" expanded="false" />
-                <element signature="e#3401#3531#0" expanded="false" />
-                <element signature="e#3468#3531#0" expanded="false" />
-                <element signature="e#3568#3702#0" expanded="false" />
-                <element signature="e#3636#3702#0" expanded="false" />
-                <element signature="e#3739#3873#0" expanded="false" />
-                <element signature="e#3807#3873#0" expanded="false" />
-                <element signature="e#4492#4588#0" expanded="false" />
-                <element signature="e#4533#4588#0" expanded="false" />
-                <element signature="e#4626#4735#0" expanded="false" />
-                <element signature="e#4668#4735#0" expanded="false" />
-                <element signature="e#4773#4882#0" expanded="false" />
-                <element signature="e#4815#4882#0" expanded="false" />
-                <element signature="e#5137#5237#0" expanded="false" />
-                <element signature="e#5179#5237#0" expanded="false" />
+                <element signature="e#1697#1709#0" expanded="false" />
+                <element signature="e#3261#3391#0" expanded="false" />
+                <element signature="e#3328#3391#0" expanded="false" />
+                <element signature="e#3428#3562#0" expanded="false" />
+                <element signature="e#3496#3562#0" expanded="false" />
+                <element signature="e#3599#3733#0" expanded="false" />
+                <element signature="e#3667#3733#0" expanded="false" />
+                <element signature="e#4352#4448#0" expanded="false" />
+                <element signature="e#4393#4448#0" expanded="false" />
+                <element signature="e#4486#4595#0" expanded="false" />
+                <element signature="e#4528#4595#0" expanded="false" />
+                <element signature="e#4633#4742#0" expanded="false" />
+                <element signature="e#4675#4742#0" expanded="false" />
+                <element signature="e#4997#5097#0" expanded="false" />
+                <element signature="e#5039#5097#0" expanded="false" />
               </folding>
             </state>
           </provider>
@@ -703,7 +687,14 @@
       <option name="project" value="LOCAL" />
       <updated>1485949989479</updated>
     </task>
-    <option name="localTasksCounter" value="17" />
+    <task id="LOCAL-00017" summary="Parameters extraction completed">
+      <created>1486573762109</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1486573762109</updated>
+    </task>
+    <option name="localTasksCounter" value="18" />
     <servers />
   </component>
   <component name="TestHistory">
@@ -807,7 +798,8 @@
     <MESSAGE value="Added adaboost for machine learning.&#10;Simple thresholding done and  trying to remove background using scikit image.&#10;Finding regions out of image." />
     <MESSAGE value="Corner regions removed" />
     <MESSAGE value="File tree changed." />
-    <option name="LAST_COMMIT_MESSAGE" value="File tree changed." />
+    <MESSAGE value="Parameters extraction completed" />
+    <option name="LAST_COMMIT_MESSAGE" value="Parameters extraction completed" />
     <option name="OPTIMIZE_IMPORTS_BEFORE_PROJECT_COMMIT" value="true" />
     <option name="REFORMAT_BEFORE_PROJECT_COMMIT" value="true" />
     <option name="REARRANGE_BEFORE_PROJECT_COMMIT" value="true" />
@@ -953,7 +945,7 @@
     <entry file="file://$PROJECT_DIR$/image_manipulation/main/phase_map_2.py">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="825">
-          <caret line="252" column="0" selection-start-line="252" selection-start-column="0" selection-end-line="260" selection-end-column="0" />
+          <caret line="248" column="0" selection-start-line="248" selection-start-column="0" selection-end-line="256" selection-end-column="0" />
           <folding />
         </state>
       </provider>
@@ -961,10 +953,8 @@
     <entry file="file://$PROJECT_DIR$/image_manipulation/main/find_shapes.py">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="240">
-          <caret line="131" column="34" selection-start-line="131" selection-start-column="34" selection-end-line="131" selection-end-column="34" />
-          <folding>
-            <element signature="e#0#11#0" expanded="true" />
-          </folding>
+          <caret line="119" column="38" selection-start-line="119" selection-start-column="38" selection-end-line="119" selection-end-column="38" />
+          <folding />
         </state>
       </provider>
     </entry>
@@ -972,9 +962,7 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="29">
           <caret line="32" column="10" selection-start-line="32" selection-start-column="10" selection-end-line="32" selection-end-column="10" />
-          <folding>
-            <element signature="e#0#10#0" expanded="true" />
-          </folding>
+          <folding />
         </state>
       </provider>
     </entry>
@@ -991,24 +979,23 @@
     <entry file="file://$PROJECT_DIR$/deployable/deployable.py">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="36">
-          <caret line="367" column="43" selection-start-line="367" selection-start-column="43" selection-end-line="367" selection-end-column="43" />
+          <caret line="358" column="43" selection-start-line="358" selection-start-column="43" selection-end-line="358" selection-end-column="43" />
           <folding>
-            <element signature="e#0#11#0" expanded="true" />
-            <element signature="e#1837#1849#0" expanded="false" />
-            <element signature="e#3401#3531#0" expanded="false" />
-            <element signature="e#3468#3531#0" expanded="false" />
-            <element signature="e#3568#3702#0" expanded="false" />
-            <element signature="e#3636#3702#0" expanded="false" />
-            <element signature="e#3739#3873#0" expanded="false" />
-            <element signature="e#3807#3873#0" expanded="false" />
-            <element signature="e#4492#4588#0" expanded="false" />
-            <element signature="e#4533#4588#0" expanded="false" />
-            <element signature="e#4626#4735#0" expanded="false" />
-            <element signature="e#4668#4735#0" expanded="false" />
-            <element signature="e#4773#4882#0" expanded="false" />
-            <element signature="e#4815#4882#0" expanded="false" />
-            <element signature="e#5137#5237#0" expanded="false" />
-            <element signature="e#5179#5237#0" expanded="false" />
+            <element signature="e#1697#1709#0" expanded="false" />
+            <element signature="e#3261#3391#0" expanded="false" />
+            <element signature="e#3328#3391#0" expanded="false" />
+            <element signature="e#3428#3562#0" expanded="false" />
+            <element signature="e#3496#3562#0" expanded="false" />
+            <element signature="e#3599#3733#0" expanded="false" />
+            <element signature="e#3667#3733#0" expanded="false" />
+            <element signature="e#4352#4448#0" expanded="false" />
+            <element signature="e#4393#4448#0" expanded="false" />
+            <element signature="e#4486#4595#0" expanded="false" />
+            <element signature="e#4528#4595#0" expanded="false" />
+            <element signature="e#4633#4742#0" expanded="false" />
+            <element signature="e#4675#4742#0" expanded="false" />
+            <element signature="e#4997#5097#0" expanded="false" />
+            <element signature="e#5039#5097#0" expanded="false" />
           </folding>
         </state>
       </provider>
