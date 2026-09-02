@@ -1,0 +1,691 @@
+<title>Holographic Blood Cell Atlas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Source+Sans+3:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.34.0/plotly.min.js"></script>
+<style>
+  :root{
+    --bg:#0a0d12;
+    --surface:#12161d;
+    --surface-2:#1a212b;
+    --line:#232b36;
+    --text:#e8edf3;
+    --text-dim:#8b96a5;
+    --accent:#ffb454;
+    --accent-cool:#48c9d1;
+    --good:#5fd38d;
+    --bad:#ff6b6b;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --body: 'Source Sans 3', system-ui, sans-serif;
+    --display: 'Fraunces', Georgia, serif;
+  }
+
+  *{box-sizing:border-box;}
+  html, body{ overflow-x:hidden; max-width:100%; }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.55;
+    margin:0;
+  }
+  /* charts must never be able to force the page wider than its own box */
+  .plot3d, .plot2d, .malaria-box, .hb-scatter, .console{ overflow:hidden; max-width:100%; }
+  ::selection{ background:var(--accent); color:#1a1300; }
+
+  h1,h2,h3{ font-family:var(--display); text-wrap:balance; margin:0; font-weight:600; }
+  a{ color:var(--accent-cool); }
+  .mono{ font-family:var(--mono); }
+  .eyebrow{
+    font-family:var(--mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--accent); margin:0 0 .6rem;
+  }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 28px; }
+
+  /* ---------- masthead ---------- */
+  .masthead{
+    padding:64px 0 40px;
+    background:
+      radial-gradient(1100px 480px at 12% -10%, rgba(255,180,84,.08), transparent 60%),
+      radial-gradient(900px 460px at 92% 0%, rgba(72,201,209,.08), transparent 55%);
+    border-bottom:1px solid var(--line);
+  }
+  .masthead h1{ font-size:clamp(2rem, 4vw, 3rem); max-width:16ch; letter-spacing:-.01em;}
+  .masthead p.lede{ max-width:62ch; color:var(--text-dim); font-size:1.05rem; margin:16px 0 0; }
+  .stat-strip{
+    display:flex; flex-wrap:wrap; gap:0; margin-top:36px;
+    border:1px solid var(--line); border-radius:10px; overflow:hidden;
+  }
+  .stat{
+    flex:1 1 160px; padding:16px 20px; border-right:1px solid var(--line);
+    background:var(--surface);
+  }
+  .stat:last-child{ border-right:none; }
+  .stat .num{ font-family:var(--mono); font-size:1.5rem; color:var(--accent); font-variant-numeric:tabular-nums; }
+  .stat .lbl{ font-size:.78rem; color:var(--text-dim); margin-top:2px; }
+
+  /* ---------- pipeline ---------- */
+  .pipeline{ padding:56px 0; border-bottom:1px solid var(--line); }
+  .pipeline h2{ font-size:1.6rem; }
+  .pipeline .sub{ color:var(--text-dim); max-width:70ch; margin:10px 0 30px; }
+  .steps{ display:grid; grid-template-columns:repeat(auto-fit, minmax(160px,1fr)); gap:14px; }
+  .step{
+    background:var(--surface); border:1px solid var(--line); border-radius:10px;
+    padding:16px 16px 18px; position:relative;
+  }
+  .step .n{ font-family:var(--mono); color:var(--accent-cool); font-size:.85rem; }
+  .step h3{ font-size:.98rem; margin:8px 0 6px; font-family:var(--body); font-weight:600; }
+  .step p{ font-size:.85rem; color:var(--text-dim); margin:0; }
+  .quality-callout{
+    margin-top:24px; display:flex; flex-wrap:wrap; gap:18px; align-items:stretch;
+    background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:20px 22px;
+  }
+  .quality-callout .qtitle{ font-family:var(--mono); font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--text-dim); margin-bottom:8px;}
+  .qmetric{ display:flex; align-items:baseline; gap:10px; font-family:var(--mono); }
+  .qmetric .before{ color:var(--text-dim); text-decoration:line-through; font-size:1rem; }
+  .qmetric .after{ color:var(--good); font-size:1.3rem; }
+  .qmetric .cap{ color:var(--text-dim); font-size:.78rem; }
+
+  /* ---------- panels ---------- */
+  .panel{ padding:56px 0; border-bottom:1px solid var(--line); }
+  .panel-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:26px; flex-wrap:wrap; }
+  .panel-head h2{ font-size:1.6rem; }
+  .panel-head .hint{ font-family:var(--mono); font-size:.75rem; color:var(--text-dim); border:1px solid var(--line); border-radius:20px; padding:5px 12px; white-space:nowrap; }
+  .panel .desc{ color:var(--text-dim); max-width:75ch; margin:-14px 0 26px; }
+
+  .console{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px; }
+  .console-title{ font-family:var(--mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--text-dim); margin-bottom:10px; padding-left:4px;}
+
+  .hero-grid{ display:grid; grid-template-columns:1.5fr 1fr; gap:18px; }
+  .hero-grid .plot3d{ height:520px; }
+  .strip{ display:flex; flex-direction:column; gap:14px; }
+  .strip .console{ padding:12px; }
+  .strip .plot2d{ height:150px; }
+
+  .cell-viewer-head{ display:flex; align-items:center; gap:16px; padding:2px 4px 14px; }
+  .stepper-btn{
+    flex:0 0 auto; width:40px; height:40px; border-radius:50%;
+    background:var(--surface-2); border:1px solid var(--line); color:var(--text);
+    font-size:1.1rem; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition:background .15s, border-color .15s;
+  }
+  .stepper-btn:hover{ background:#212a35; border-color:var(--accent-cool); }
+  .stepper-btn:focus-visible{ outline:2px solid var(--accent-cool); outline-offset:2px; }
+  .stepper-btn:disabled{ opacity:.35; cursor:default; }
+  .stepper-btn:disabled:hover{ background:var(--surface-2); border-color:var(--line); }
+  .cell-viewer-title{ flex:1 1 auto; display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:10px 20px; }
+  .cell-viewer-count{ font-size:.95rem; color:var(--accent-cool); }
+  .cell-viewer-readout{ display:flex; gap:22px; font-size:.85rem; }
+  .cell-viewer-readout .l{ color:var(--text-dim); font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; display:block; }
+  .cell-viewer-readout .v{ color:var(--accent); font-size:1rem; }
+  .cell-viewer-plot{ height:440px; }
+  .cell-dots{ display:flex; justify-content:center; gap:8px; padding-top:14px; flex-wrap:wrap; }
+  .cell-dot{
+    width:30px; height:30px; border-radius:8px; border:1px solid var(--line); background:var(--surface-2);
+    color:var(--text-dim); font-family:var(--mono); font-size:.78rem; cursor:pointer;
+  }
+  .cell-dot:hover{ border-color:var(--accent-cool); color:var(--text); }
+  .cell-dot.active{ background:var(--accent); border-color:var(--accent); color:#1a1300; }
+
+  .malaria-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .malaria-card .plot3d{ height:340px; }
+  .malaria-card-head{ display:flex; justify-content:space-between; align-items:center; padding:2px 6px 12px; }
+  .chip{ font-family:var(--mono); font-size:.72rem; padding:4px 10px; border-radius:20px; border:1px solid var(--line); }
+  .chip.healthy{ color:var(--good); border-color:rgba(95,211,141,.35); }
+  .chip.infected{ color:var(--bad); border-color:rgba(255,107,107,.35); }
+  .malaria-stats{ display:flex; gap:24px; padding:2px 6px 0; }
+  .malaria-stats div .num{ font-family:var(--mono); font-size:1.15rem; }
+  .malaria-stats div .lbl{ font-size:.72rem; color:var(--text-dim); }
+  .malaria-box{ margin-top:18px; height:280px; }
+
+  .shape-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:18px; margin-top:18px; }
+  .table-scroll{ overflow-x:auto; }
+  .slide-table{ width:100%; border-collapse:collapse; font-family:var(--mono); font-size:.82rem; font-variant-numeric:tabular-nums; }
+  .slide-table th{ text-align:left; color:var(--text-dim); font-weight:500; font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; padding:6px 12px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  .slide-table td{ padding:7px 12px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  .slide-table tr:last-child td{ border-bottom:none; }
+  .slide-table .ok{ color:var(--good); }
+  .slide-table .bad{ color:var(--bad); }
+  .shape-callout{ display:flex; flex-direction:column; }
+  .stat-row{ display:flex; gap:28px; flex-wrap:wrap; margin:16px 0 auto; }
+  .stat-row .num{ font-family:var(--mono); font-size:1.55rem; color:var(--accent); font-variant-numeric:tabular-nums; }
+  .stat-row .lbl{ font-size:.72rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:.05em; display:block; margin-top:2px; }
+
+  .hb-row{ display:grid; grid-template-columns:repeat(5, 1fr); gap:12px; }
+  .hb-card .plot2d{ height:150px; }
+  .hb-card .cap{ text-align:center; padding:8px 4px 2px; font-family:var(--mono); font-size:.78rem; }
+  .hb-card .cap .gdl{ color:var(--accent-cool); font-size:.95rem; }
+  .hb-card .cap .n{ color:var(--text-dim); font-size:.7rem; }
+  .hb-scatter{ margin-top:20px; height:320px; }
+  .hb-note{ margin-top:14px; font-size:.85rem; color:var(--text-dim); max-width:70ch; }
+
+  /* ---------- footer ---------- */
+  footer{ padding:48px 0 80px; }
+  footer h2{ font-size:1.1rem; margin-bottom:16px; }
+  .assumptions{ display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:16px; }
+  .assumption{ border-left:2px solid var(--accent-cool); padding:2px 0 2px 14px; }
+  .assumption .k{ font-family:var(--mono); font-size:.85rem; color:var(--text); }
+  .assumption .v{ font-size:.85rem; color:var(--text-dim); margin-top:3px; }
+  footer .colophon{ margin-top:40px; font-size:.8rem; color:var(--text-dim); border-top:1px solid var(--line); padding-top:20px; }
+
+  @media (max-width: 860px){
+    .hero-grid, .malaria-grid, .shape-grid{ grid-template-columns:1fr; }
+    .hb-row{ grid-template-columns:repeat(2,1fr); }
+    .stat-strip{ flex-direction:column; }
+    .stat{ border-right:none; border-bottom:1px solid var(--line); }
+  }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+</style>
+
+<script id="data-hero" type="application/json">__HERO_JSON__</script>
+<script id="data-hb" type="application/json">__HB_JSON__</script>
+<script id="data-malaria" type="application/json">__MALARIA_JSON__</script>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">Off-axis digital holographic microscopy &middot; quantitative phase imaging</p>
+    <h1>A holographic atlas of the red blood cell</h1>
+    <p class="lede">Every image below started as a laser interferogram &mdash; a photograph of light interfering with itself after passing through a blood sample. Nothing is stained or fluorescently tagged: the reconstruction below recovers each cell's shape entirely from how it delays the wavefront passing through it.</p>
+    <div class="stat-strip" id="stat-strip"></div>
+  </div>
+</header>
+
+<section class="pipeline">
+  <div class="wrap">
+    <h2>Reconstruction pipeline</h2>
+    <p class="sub">Six numbered stages turn one raw fringe photograph into a calibrated phase map. The original 2017 script did steps 1&ndash;5 with a fixed circular filter and a hand-dragged background box; every stage below is what changed and why.</p>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><h3>Apodize</h3><p>Taper the frame with a 2D Tukey window before the FFT so the non-periodic border stops leaking energy across the spectrum &mdash; the source of the faint horizontal banding in the first pass.</p></div>
+      <div class="step"><span class="n">02</span><h3>Locate sideband</h3><p>Find the carrier's +1 diffraction order to sub-pixel accuracy by intensity-weighted centroiding, instead of snapping to the nearest FFT bin.</p></div>
+      <div class="step"><span class="n">03</span><h3>Demodulate</h3><p>Isolate it with a soft, raised-cosine aperture &mdash; a hard-edged circle rings (Gibbs artefacts); a graded edge doesn't.</p></div>
+      <div class="step"><span class="n">04</span><h3>Denoise</h3><p>Smooth the complex analytic field (real &amp; imaginary parts) before taking its angle. Averaging works safely there; averaging across a wrapped phase's 2&pi; jump does not.</p></div>
+      <div class="step"><span class="n">05</span><h3>Unwrap &amp; flatten</h3><p>Quality-guided unwrapping, then a robust quadratic surface &mdash; not a single plane &mdash; absorbs the residual wavefront curvature left by the optics, fit only to Otsu-selected background pixels.</p></div>
+      <div class="step"><span class="n">06</span><h3>Segment</h3><p>Distance-transform watershed with a roundness gate isolates each cell automatically, replacing the manual mouse-dragged rectangle entirely.</p></div>
+    </div>
+    <div class="quality-callout" id="quality-callout"></div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="wrap">
+    <div class="panel-head">
+      <div>
+        <h2>Full field of view</h2>
+      </div>
+      <span class="hint">drag to orbit &middot; scroll to zoom</span>
+    </div>
+    <p class="desc">Sample <span class="mono">adv/10.bmp</span> against reference <span class="mono">r2.bmp</span>: five cells sit in a field of otherwise still plasma. Height and color both encode optical path length &mdash; the same quantity, shown two ways.</p>
+    <div class="hero-grid">
+      <div class="console"><div class="console-title">Quantitative phase &middot; interactive</div><div id="hero3d" class="plot3d"></div></div>
+      <div class="strip">
+        <div class="console"><div class="console-title">01 &middot; raw hologram</div><div id="p-holo" class="plot2d"></div></div>
+        <div class="console"><div class="console-title">02 &middot; FFT spectrum (log magnitude)</div><div id="p-spec" class="plot2d"></div></div>
+        <div class="console"><div class="console-title">03 &middot; wrapped phase (mod 2&pi;)</div><div id="p-wrap" class="plot2d"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="wrap">
+    <div class="panel-head">
+      <div><h2>Segmented single cells</h2></div>
+      <span class="hint">drag to orbit</span>
+    </div>
+    <p class="desc">Each cell above, cropped by its own watershed mask and rendered independently, height and color rescaled to that cell's own contrast so its biconcave dimple &mdash; the diagnostic shape of a healthy erythrocyte &mdash; reads clearly (the diameter and dry mass alongside it are the real, uncorrected measurements). Step through them one at a time:</p>
+    <div class="console cell-viewer">
+      <div class="cell-viewer-head">
+        <button class="stepper-btn" id="cell-prev" aria-label="Previous cell">&larr;</button>
+        <div class="cell-viewer-title">
+          <span class="mono cell-viewer-count" id="cell-count">Cell 1 of 5</span>
+          <div class="cell-viewer-readout">
+            <span><span class="l">diameter</span><span class="v mono" id="cell-diam">&ndash;</span></span>
+            <span><span class="l">dry mass</span><span class="v mono" id="cell-mass">&ndash;</span></span>
+          </div>
+        </div>
+        <button class="stepper-btn" id="cell-next" aria-label="Next cell">&rarr;</button>
+      </div>
+      <div id="cell-viewer-3d" class="plot3d cell-viewer-plot"></div>
+      <div class="cell-dots" id="cell-dots"></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="wrap">
+    <div class="panel-head">
+      <div><h2>Healthy vs. malaria-infected</h2></div>
+      <span class="hint">drag to orbit</span>
+    </div>
+    <p class="desc"><em>Plasmodium falciparum</em> feeds on intracellular haemoglobin as it matures, and is reported (Park et al., <em>PNAS</em> 2008) to leave a measurably altered optical density and membrane fluctuation signature. One whole slide from each class, then its largest well-segmented cell zoomed in:</p>
+    <div class="malaria-grid">
+      <div class="console malaria-card">
+        <div class="malaria-card-head"><span class="console-title" style="margin:0">negative &middot; whole slide</span><span class="chip healthy">uninfected</span></div>
+        <div id="mal-neg-fov" class="plot2d" style="height:260px;"></div>
+      </div>
+      <div class="console malaria-card">
+        <div class="malaria-card-head"><span class="console-title" style="margin:0">positive &middot; whole slide</span><span class="chip infected">P. falciparum</span></div>
+        <div id="mal-pos-fov" class="plot2d" style="height:260px;"></div>
+      </div>
+    </div>
+    <div class="malaria-grid" style="margin-top:16px;">
+      <div class="console malaria-card">
+        <div class="malaria-card-head"><span class="console-title" style="margin:0">negative &middot; largest cell</span><span class="chip healthy">uninfected</span></div>
+        <div id="mal-neg" class="plot3d"></div>
+      </div>
+      <div class="console malaria-card">
+        <div class="malaria-card-head"><span class="console-title" style="margin:0">positive &middot; largest cell</span><span class="chip infected">P. falciparum</span></div>
+        <div id="mal-pos" class="plot3d"></div>
+      </div>
+    </div>
+    <div class="console" style="margin-top:18px;">
+      <div class="console-title">Per-cell dry mass across all segmented cells, both classes</div>
+      <div id="mal-box" class="malaria-box"></div>
+      <p class="hb-note" id="mal-note"></p>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="wrap">
+    <div class="panel-head">
+      <div><h2>Does shape tell them apart?</h2></div>
+      <span class="hint">hover for value</span>
+    </div>
+    <p class="desc">Size and dry mass barely differ between classes (previous panel). Every cell's outline and internal relief were also measured directly &mdash; circularity, solidity, eccentricity, and the texture/skew of its optical path length &mdash; ranked here by how well each separates healthy from infected on its own:</p>
+    <div class="console">
+      <div class="console-title">Feature separation &middot; AUC (0.5 = no separation, dashed line)</div>
+      <div id="shape-auc-bars" style="height:360px;"></div>
+    </div>
+    <div class="shape-grid">
+      <div class="console">
+        <div class="console-title">The two strongest features, per cell</div>
+        <div id="shape-scatter" style="height:320px;"></div>
+      </div>
+      <div class="console shape-callout">
+        <div class="console-title">Classify the whole slide, properly validated</div>
+        <div class="stat-row" id="shape-clf-stats"></div>
+        <p class="hb-note" id="shape-clf-note"></p>
+      </div>
+    </div>
+    <div class="console" style="margin-top:18px;">
+      <div class="console-title">Checked again at the slide level, not the cell level</div>
+      <p class="desc" style="margin:0 0 14px;">The 53 cells above come from only 5 healthy and 5 infected slides &mdash; cells from the same slide aren't independent evidence of a slide-level effect, so that comparison pseudo-replicates. Collapsed to one row per slide (its cells averaged), circularity and solidity separate the two groups by more, not less:</p>
+      <div id="shape-slide-stats" class="stat-row"></div>
+    </div>
+    <div class="console" style="margin-top:18px;">
+      <div class="console-title">Why the classifier above uses only circularity</div>
+      <p class="desc" style="margin:0 0 14px;">A model trained on all 11 features and evaluated on a slide it never saw generalizes at or below chance &mdash; with only 8-9 slides in any training fold, 11 features is enough room to fit each slide's own quirks instead of a real infection signature. Dropping to the top few features (chosen from the ranking above, before looking at this result) fixes that:</p>
+      <div id="shape-feature-selection" style="height:220px;"></div>
+      <p class="hb-note" style="margin-top:4px;">Random forest, LeaveOneGroupOut by slide. Read this as which features are worth pursuing with more data, not a finished model &mdash; comparing several feature subsets against the same 10 slides is itself a small amount of researcher-degrees-of-freedom that a truly independent test set would remove.</p>
+      <div class="table-scroll" style="margin-top:16px;">
+        <table class="slide-table" id="shape-slide-table"></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="wrap">
+    <div class="panel-head">
+      <div><h2>Haemoglobin concentration series</h2></div>
+      <span class="hint">hover for value</span>
+    </div>
+    <p class="desc">Five donor samples spanning a clinically low-to-high hemoglobin range (8.0&ndash;16.4 g/dL), reconstructed and segmented identically. All cells found, one representative frame per group:</p>
+    <div class="hb-row" id="hb-row"></div>
+    <div class="console" style="margin-top:18px;">
+      <div class="console-title">Per-cell optical dry mass by donor group</div>
+      <div id="hb-scatter" class="hb-scatter"></div>
+    </div>
+    <p class="hb-note">No clean monotonic trend survives at this sample size (24&ndash;139 cells per group, single field of view each) &mdash; donor-to-donor variability, hematocrit/packing in the field of view, and session-to-session illumination differences all confound the comparison. A real dose-response claim would need paired, calibrated acquisitions per donor; shown here as raw distributions, not a fitted trend.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h2>Declared assumptions</h2>
+    <div class="assumptions">
+      <div class="assumption"><div class="k">&lambda; = 632.8 nm</div><div class="v">Assumed He-Ne laser line, typical for this class of benchtop DHM rig. Not read from any file metadata &mdash; the .bmp captures carry none.</div></div>
+      <div class="assumption"><div class="k">pixel size = 3.2 / 25 &micro;m</div><div class="v">The original code's comment ("1px = 3.2&times;3.2&micro;m", "25x", "60&times;80&micro;m FOV") is self-contradictory taken literally. Reading 3.2&micro;m as the camera's pixel pitch and 25&times; as objective magnification reconciles it, and puts real cells at a plausible 6&ndash;8&micro;m diameter.</div></div>
+      <div class="assumption"><div class="k">&alpha; = 0.20 mL/g</div><div class="v">Specific refractive increment of haemoglobin/protein (Barer &amp; Joseph, 1954), used to convert optical path length to dry mass. Commonly cited range is 0.18&ndash;0.21 mL/g.</div></div>
+      <div class="assumption"><div class="k">4&ndash;11 &micro;m size gate</div><div class="v">Watershed regions outside a physiological RBC diameter range, or with a bounding-box aspect ratio &gt; 2, are dropped as segmentation debris rather than shown as cells.</div></div>
+    </div>
+    <p class="colophon">Source data: <span class="mono">physics/images/{adv, Haemoglobin, malaria}</span>, an off-axis DHM dataset of unstained red blood cells. Reconstruction and segmentation in Python (NumPy, OpenCV, scikit-image); this page in Plotly.js. Absolute dry-mass and concentration figures are illustrative given the declared assumptions above &mdash; relative comparisons within this dataset are the meaningful read.</p>
+  </div>
+</footer>
+
+<script>
+const HERO = JSON.parse(document.getElementById('data-hero').textContent);
+const HB = JSON.parse(document.getElementById('data-hb').textContent);
+const MAL = JSON.parse(document.getElementById('data-malaria').textContent);
+
+const TURBO = [
+  [0.0,'#30123b'],[0.13,'#4348c4'],[0.25,'#2d8bea'],[0.38,'#1cc7d0'],
+  [0.5,'#3ee27f'],[0.63,'#a4e639'],[0.75,'#f4c728'],[0.88,'#f56917'],[1.0,'#7a0403']
+];
+const GREY = [[0,'#0a0d12'],[1,'#eef2f6']];
+
+// A real RBC's biconcave dip is subtle -- tens of nm relative to a peak of a
+// few hundred, most of which is really just the disc's overall thickness
+// above the plasma baseline. Displayed on that absolute scale (0 to the
+// cell's own peak) the dip and rim both land near the top of the color/
+// height range and read as a plain dome. This rescales one cropped cell to
+// its OWN interior contrast -- floor at a percentile chosen to sit just
+// above the mask boundary's taper (not at 0, which is background outside
+// the cell entirely) -- so the rim-vs-centre relief that's actually there
+// gets the full color range and reads as the donut it physically is. It's a
+// shape display choice: the numeric readout beside it still reports the
+// real diameter and dry mass.
+function percentile(sorted, p){
+  const idx = (p / 100) * (sorted.length - 1);
+  const lo = Math.floor(idx), hi = Math.ceil(idx);
+  return lo === hi ? sorted[lo] : sorted[lo] + (sorted[hi] - sorted[lo]) * (idx - lo);
+}
+function normalizeCellShape(crop, floorPct=20, target=260){
+  const vals = [];
+  for (const row of crop) for (const v of row) if (v > 0) vals.push(v);
+  if (vals.length < 8) return crop;
+  vals.sort((a, b) => a - b);
+  const lo = percentile(vals, floorPct);
+  const hi = vals[vals.length - 1];
+  const span = Math.max(hi - lo, 1e-6);
+  return crop.map(row => row.map(v => v > 0 ? Math.max(0, (v - lo) / span) * target : 0));
+}
+
+const FONT = { family: "'IBM Plex Mono', monospace", color: '#8b96a5', size: 11 };
+const PAPER = { paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)' };
+const CONFIG = { displayModeBar:false, responsive:true };
+
+// Plotly's own `responsive:true` only re-measures on a real `window.resize`
+// event, which some embedding contexts (viewport/zoom changes made through
+// devtools protocol, not an actual OS window resize) never fire -- a chart
+// then stays sized to whatever its container measured at first paint and
+// can overflow it. Watching each container directly is what actually keeps
+// every plot honest about its own box, in any host.
+const plotResizeObserver = new ResizeObserver(entries => {
+  for (const entry of entries) {
+    if (entry.target.dataset.plotted) Plotly.Plots.resize(entry.target);
+  }
+});
+function watchResize(divId){
+  const el = document.getElementById(divId);
+  if (el) { el.dataset.plotted = '1'; plotResizeObserver.observe(el); }
+}
+
+function sceneBase(zmax, exag){
+  return {
+    xaxis:{visible:false}, yaxis:{visible:false},
+    zaxis:{visible:false, range:[0, zmax*1.15]},
+    aspectmode:'manual', aspectratio:{x:1, y: exag.ry, z: exag.rz},
+    camera:{ eye:{x:1.5, y:-1.5, z:0.85} },
+    bgcolor:'rgba(0,0,0,0)'
+  };
+}
+
+function plot3D(divId, z, opts){
+  opts = opts || {};
+  const flat = z.flat();
+  const zmax = opts.vmax || Math.max(...flat);
+  Plotly.newPlot(divId, [{
+    type:'surface', z:z, colorscale:TURBO, cmin:0, cmax:zmax,
+    showscale: !!opts.showscale,
+    lighting:{ambient:0.5, diffuse:0.85, specular:0.35, roughness:0.55, fresnel:0.15},
+    lightposition:{x:200, y:-100, z:300},
+    contours:{z:{show:false}},
+    colorbar: opts.showscale ? {title:{text:'nm', font:FONT}, tickfont:FONT, thickness:12, len:0.7} : undefined,
+  }], Object.assign({}, PAPER, {
+    margin:{l:0,r:0,t:0,b:0},
+    scene: sceneBase(zmax, opts.exag || {ry: z.length/ z[0].length, rz:0.42}),
+    font: FONT,
+  }), CONFIG);
+  watchResize(divId);
+}
+
+function plot2D(divId, z, opts){
+  opts = opts || {};
+  Plotly.newPlot(divId, [{
+    type:'heatmap', z:z, colorscale: opts.grey ? GREY : TURBO,
+    zmin: opts.grey ? undefined : 0, zmax: opts.vmax,
+    showscale:false, hoverongaps:false,
+  }], Object.assign({}, PAPER, {
+    margin:{l:0,r:0,t:0,b:0},
+    xaxis:{visible:false}, yaxis:{visible:false, scaleanchor:'x'},
+    font: FONT,
+  }), CONFIG);
+  watchResize(divId);
+}
+
+// ---------------- masthead stats ----------------
+(function(){
+  const totalCells = HERO.cells.length + HB.cells.length + MAL.cells.length;
+  const stats = [
+    {num: '8', lbl:'holograms reconstructed'},
+    {num: totalCells, lbl:'cells segmented'},
+    {num: (HERO.quality.v2_bg_std_nm)+' nm', lbl:'background phase noise (was '+HERO.quality.v1_bg_std_nm+' nm)'},
+    {num: '632.8 nm', lbl:'assumed illumination'},
+  ];
+  document.getElementById('stat-strip').innerHTML = stats.map(s=>
+    `<div class="stat"><div class="num">${s.num}</div><div class="lbl">${s.lbl}</div></div>`).join('');
+})();
+
+// ---------------- pipeline quality callout ----------------
+(function(){
+  const q = HERO.quality;
+  document.getElementById('quality-callout').innerHTML = `
+    <div>
+      <div class="qtitle">Background phase noise &middot; same patch, same image</div>
+      <div class="qmetric"><span class="before">${q.v1_bg_std_nm} nm std</span> &rarr; <span class="after">${q.v2_bg_std_nm} nm std</span></div>
+      <div class="cap">1&sigma;, 50&times;70 px corner patch, adv/10.bmp</div>
+    </div>
+    <div>
+      <div class="qtitle">Peak-to-peak range, same patch</div>
+      <div class="qmetric"><span class="before">${q.v1_bg_ptp_nm} nm</span> &rarr; <span class="after">${q.v2_bg_ptp_nm} nm</span></div>
+      <div class="cap">min-to-max background swing</div>
+    </div>`;
+})();
+
+// ---------------- hero section ----------------
+plot3D('hero3d', HERO.fov, {vmax: HERO.vmax, showscale:true});
+plot2D('p-holo', HERO.hologram, {grey:true});
+plot2D('p-spec', HERO.spectrum, {grey:true});
+plot2D('p-wrap', HERO.wrapped, {vmax: Math.PI, grey:false});
+
+// ---------------- cell viewer: step through cells one at a time ----------------
+(function(){
+  const cells = HERO.cells;
+  let idx = 0;
+  const countEl = document.getElementById('cell-count');
+  const diamEl = document.getElementById('cell-diam');
+  const massEl = document.getElementById('cell-mass');
+  const dotsEl = document.getElementById('cell-dots');
+  const prevBtn = document.getElementById('cell-prev');
+  const nextBtn = document.getElementById('cell-next');
+
+  dotsEl.innerHTML = cells.map((_, i) =>
+    `<button class="cell-dot" data-i="${i}" aria-label="Cell ${i+1}">${i+1}</button>`).join('');
+  const dots = [...dotsEl.children];
+
+  function render(){
+    const c = cells[idx];
+    countEl.textContent = `Cell ${idx+1} of ${cells.length}`;
+    diamEl.textContent = c.diam_um.toFixed(1) + ' µm';
+    massEl.textContent = c.dry_mass_pg.toFixed(1) + ' pg';
+    plot3D('cell-viewer-3d', normalizeCellShape(c.crop), {exag:{ry: c.crop.length / c.crop[0].length, rz:0.55}});
+    dots.forEach((el, i) => el.classList.toggle('active', i === idx));
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === cells.length - 1;
+  }
+  prevBtn.addEventListener('click', () => { if (idx > 0) { idx--; render(); } });
+  nextBtn.addEventListener('click', () => { if (idx < cells.length - 1) { idx++; render(); } });
+  dotsEl.addEventListener('click', e => {
+    const btn = e.target.closest('.cell-dot');
+    if (!btn) return;
+    idx = parseInt(btn.dataset.i, 10);
+    render();
+  });
+  render();
+})();
+
+// ---------------- malaria ----------------
+{
+  const negRep = MAL.representative.negative, posRep = MAL.representative.positive;
+  plot2D('mal-neg-fov', negRep.fov, {vmax: negRep.vmax});
+  plot2D('mal-pos-fov', posRep.fov, {vmax: posRep.vmax});
+}
+{
+  const negCrop = MAL.best_cells.negative.crop, posCrop = MAL.best_cells.positive.crop;
+  plot3D('mal-neg', normalizeCellShape(negCrop), {exag:{ry: negCrop.length / negCrop[0].length, rz:0.55}});
+  plot3D('mal-pos', normalizeCellShape(posCrop), {exag:{ry: posCrop.length / posCrop[0].length, rz:0.55}});
+}
+
+(function(){
+  const neg = MAL.cells.filter(c=>c.label==='negative').map(c=>c.dry_mass_pg);
+  const pos = MAL.cells.filter(c=>c.label==='positive').map(c=>c.dry_mass_pg);
+  Plotly.newPlot('mal-box', [
+    {type:'box', y:neg, name:'healthy', boxpoints:'all', jitter:0.5, pointpos:0,
+     marker:{color:'#5fd38d', size:5, opacity:0.7}, line:{color:'#5fd38d'}, fillcolor:'rgba(95,211,141,0.12)'},
+    {type:'box', y:pos, name:'infected', boxpoints:'all', jitter:0.5, pointpos:0,
+     marker:{color:'#ff6b6b', size:5, opacity:0.7}, line:{color:'#ff6b6b'}, fillcolor:'rgba(255,107,107,0.12)'},
+  ], Object.assign({}, PAPER, {
+    margin:{l:50,r:20,t:10,b:34},
+    yaxis:{title:{text:'dry mass (pg)', font:FONT}, tickfont:FONT, gridcolor:'#1c232d', zeroline:false},
+    xaxis:{tickfont:{family:FONT.family, color:'#e8edf3', size:12}},
+    showlegend:false, font:FONT,
+  }), CONFIG);
+  watchResize('mal-box');
+
+  const s = MAL.summary;
+  document.getElementById('mal-note').innerHTML =
+    `n=${s.negative.n} healthy (mean ${s.negative.mean_dry_mass_pg} pg, ⌀ ${s.negative.mean_diam_um} &micro;m) vs. n=${s.positive.n} infected (mean ${s.positive.mean_dry_mass_pg} pg, ⌀ ${s.positive.mean_diam_um} &micro;m). Small-n, single-session &mdash; a directional read, not a diagnostic claim.`;
+})();
+
+// ---------------- shape analysis: AUC bars, scatter, classifier ----------------
+(function(){
+  const uni = MAL.shape_analysis.univariate;  // already sorted by |AUC-0.5| descending
+  const rows = [...uni].reverse();  // horizontal bar chart reads top-to-bottom as best-to-worst
+  const colors = rows.map(r => r.p_value < 0.05 ? '#ffb454' : '#48c9d1');
+  // bar LENGTH is separation strength (|AUC-0.5|, 0=none to 0.5=perfect) so
+  // longer always means "separates the classes better" at a glance -- the
+  // raw AUC can sit on either side of 0.5 depending on which class scores
+  // higher, so using it directly as bar length would make the single
+  // strongest feature (AUC 0.30, i.e. far below 0.5) look like a short,
+  // weak bar. Direction and the real AUC are still in the label and hover.
+  Plotly.newPlot('shape-auc-bars', [{
+    type: 'bar', orientation: 'h',
+    x: rows.map(r => Math.abs(r.auc - 0.5)), y: rows.map(r => r.label),
+    marker: {color: colors},
+    text: rows.map(r => {
+      const dir = r.auc < 0.5 ? 'healthy higher' : 'infected higher';
+      return `AUC ${r.auc.toFixed(2)} (${dir}), p=${r.p_value.toFixed(3)}${r.p_value < 0.05 ? ' *' : ''}`;
+    }),
+    textposition: 'outside', textfont: FONT, hoverinfo: 'text',
+  }], Object.assign({}, PAPER, {
+    margin: {l:230, r:60, t:10, b:34},
+    xaxis: {title:{text:'separation strength  |AUC − 0.5|', font:FONT}, range:[0,0.32], tickfont:FONT, gridcolor:'#1c232d', zeroline:false},
+    yaxis: {tickfont:{family:FONT.family, color:'#e8edf3', size:11}, automargin:true},
+    font: FONT,
+  }), CONFIG);
+  watchResize('shape-auc-bars');
+
+  // the two strongest univariate features, whatever they turn out to be
+  const top2 = uni.slice(0, 2).map(r => r.feature);
+  const [fx, fy] = top2;
+  const labelOf = f => uni.find(r => r.feature === f).label;
+  const neg = MAL.cells.filter(c => c.label === 'negative');
+  const pos = MAL.cells.filter(c => c.label === 'positive');
+  Plotly.newPlot('shape-scatter', [
+    {type:'scatter', mode:'markers', name:'healthy', x:neg.map(c=>c[fx]), y:neg.map(c=>c[fy]),
+     marker:{color:'#5fd38d', size:8, opacity:0.8}},
+    {type:'scatter', mode:'markers', name:'infected', x:pos.map(c=>c[fx]), y:pos.map(c=>c[fy]),
+     marker:{color:'#ff6b6b', size:8, opacity:0.8}},
+  ], Object.assign({}, PAPER, {
+    margin:{l:55,r:20,t:10,b:44},
+    xaxis:{title:{text:labelOf(fx), font:FONT}, tickfont:FONT, gridcolor:'#1c232d', zeroline:false},
+    yaxis:{title:{text:labelOf(fy), font:FONT}, tickfont:FONT, gridcolor:'#1c232d', zeroline:false},
+    legend:{font:FONT, orientation:'h', y:-0.25},
+    font: FONT,
+  }), CONFIG);
+  watchResize('shape-scatter');
+
+  const sc = MAL.shape_analysis.slide_classification;
+  const best = sc.top_1_feature.random_forest;
+  const naiveCell = MAL.shape_analysis.classifiers.random_forest;  // leaky cell-level CV, for contrast
+  document.getElementById('shape-clf-stats').innerHTML = `
+    <div><span class="num">${(best.accuracy*100).toFixed(0)}%</span><span class="lbl">slide accuracy (circularity only)</span></div>
+    <div><span class="num">${best.auc.toFixed(2)}</span><span class="lbl">slide AUC</span></div>
+    <div><span class="num">${(best.baseline_accuracy*100).toFixed(0)}%</span><span class="lbl">baseline (majority class)</span></div>`;
+  document.getElementById('shape-clf-note').innerHTML =
+    `LeaveOneGroupOut by slide, random forest, n=10 slides &mdash; every held-out slide's cells are scored by a model `
+    + `that never saw that slide. A naive per-cell cross-validation that doesn't group by slide (the same 11 features) `
+    + `reported AUC ${naiveCell.cv_auc_mean.toFixed(2)} &mdash; optimistic, because cells from the same slide leaked across `
+    + `its train/test split. Full comparison and per-slide predictions below.`;
+
+  const sl = MAL.shape_analysis.slide_level;
+  const top2sl = sl.univariate.slice(0, 2);
+  document.getElementById('shape-slide-stats').innerHTML = top2sl.map(r => `
+    <div><span class="num">${r.healthy_mean.toFixed(2)} <span style="color:var(--text-dim); font-size:1rem;">vs</span> ${r.infected_mean.toFixed(2)}</span>
+      <span class="lbl">${r.label} &middot; healthy vs. infected &middot; AUC ${r.auc.toFixed(2)}, p=${r.p_value.toFixed(3)}</span></div>
+  `).join('') + `<div><span class="num">${sl.n_healthy_slides} vs ${sl.n_infected_slides}</span><span class="lbl">slides compared</span></div>`;
+
+  // feature-selection comparison: accuracy/AUC as features are trimmed
+  const variants = [
+    {key:'all_11_features', label:'All 11 features'},
+    {key:'top_2_features', label:'Top 2 (circularity, solidity)'},
+    {key:'top_1_feature', label:'Top 1 (circularity)'},
+  ];
+  const rfAcc = variants.map(v => sc[v.key].random_forest.accuracy);
+  const rfAuc = variants.map(v => sc[v.key].random_forest.auc);
+  Plotly.newPlot('shape-feature-selection', [
+    {type:'bar', name:'accuracy', x:variants.map(v=>v.label), y:rfAcc, marker:{color:'#48c9d1'}},
+    {type:'bar', name:'AUC', x:variants.map(v=>v.label), y:rfAuc, marker:{color:'#ffb454'}},
+  ], Object.assign({}, PAPER, {
+    barmode:'group', margin:{l:45,r:20,t:10,b:40},
+    yaxis:{range:[0,1], tickfont:FONT, gridcolor:'#1c232d', zeroline:false},
+    xaxis:{tickfont:{family:FONT.family, color:'#e8edf3', size:11}},
+    shapes:[{type:'line', x0:-0.5, x1:2.5, y0:0.5, y1:0.5, line:{color:'#8b96a5', dash:'dash', width:1}}],
+    legend:{font:FONT, orientation:'h', y:-0.2}, font: FONT,
+  }), CONFIG);
+  watchResize('shape-feature-selection');
+
+  const slideRows = best.slides.map(s => {
+    const trueLbl = s.true_label ? 'infected' : 'healthy';
+    const predLbl = s.predicted_label ? 'infected' : 'healthy';
+    const cls = s.correct ? 'ok' : 'bad';
+    return `<tr><td>${s.slide_id}</td><td>${trueLbl}</td><td>${s.mean_probability_infected.toFixed(2)}</td>
+      <td>${predLbl}</td><td>${s.n_cells}</td><td class="${cls}">${s.correct ? 'correct' : 'wrong'}</td></tr>`;
+  }).join('');
+  document.getElementById('shape-slide-table').innerHTML = `
+    <thead><tr><th>slide</th><th>true label</th><th>P(infected)</th><th>predicted</th><th>n cells</th><th>result</th></tr></thead>
+    <tbody>${slideRows}</tbody>`;
+})();
+
+// ---------------- haemoglobin series ----------------
+(function(){
+  const row = document.getElementById('hb-row');
+  const order = ['8Hb','10.0Hb','12Hb','14.1Hb','16.4Hb'];
+  order.forEach((key,i) => {
+    const g = HB.representative[key];
+    if(!g) return;
+    const id = 'hb-'+i;
+    const card = document.createElement('div');
+    card.className = 'console hb-card';
+    card.innerHTML = `<div id="${id}" class="plot2d"></div>
+      <div class="cap"><span class="gdl">${g.gdl} g/dL</span><br><span class="n">n=${g.n_cells} cells &middot; mean ${g.mean_dry_mass_pg ?? '&ndash;'} pg</span></div>`;
+    row.appendChild(card);
+    plot2D(id, g.fov, {vmax: g.vmax});
+  });
+
+  const groups = [...new Set(HB.cells.map(c=>c.group_gdl))].sort((a,b)=>a-b);
+  const traces = groups.map(g => ({
+    type:'box', name: g+' g/dL',
+    y: HB.cells.filter(c=>c.group_gdl===g).map(c=>c.dry_mass_pg),
+    boxpoints:'all', jitter:0.55, pointpos:0, marker:{size:4, opacity:0.55, color:'#48c9d1'},
+    line:{color:'#48c9d1'}, fillcolor:'rgba(72,201,209,0.10)',
+  }));
+  Plotly.newPlot('hb-scatter', traces, Object.assign({}, PAPER, {
+    margin:{l:50,r:20,t:10,b:34},
+    yaxis:{title:{text:'dry mass (pg)', font:FONT}, tickfont:FONT, gridcolor:'#1c232d', zeroline:false},
+    xaxis:{tickfont:{family:FONT.family, color:'#e8edf3', size:12}},
+    showlegend:false, font:FONT,
+  }), CONFIG);
+  watchResize('hb-scatter');
+})();
+</script>
