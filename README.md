@@ -6,7 +6,12 @@ effect on light phase), then using that reconstruction for two studies — total
 haemoglobin concentration and malaria infection — via classical image processing
 and, in the original run at this, a small ML classification attempt.
 
-**Start here:** [`holographic_atlas/`](holographic_atlas/) — the one component in
+**Read the report online:** **[zaverichintan.github.io/physics](https://zaverichintan.github.io/physics/)**
+— the full interactive page (3D phase surfaces, segmented single cells, the malaria
+and haemoglobin comparisons), no install needed. It's the same file `run.sh` builds
+locally, served from [`docs/`](docs/) via GitHub Pages.
+
+**Run it yourself:** [`holographic_atlas/`](holographic_atlas/) — the one component in
 this repo that's maintained and runs today. It's a from-scratch, Python 3
 rebuild of the reconstruction algorithm below (materially lower background noise,
 see its README for the measured before/after) plus an interactive visualization
@@ -42,6 +47,9 @@ physics/
 │   └── 08-02-2017/         #   raw calibration/setup captures
 │
 ├── holographic_atlas/       # ★ the maintained app — see its own README
+│
+├── docs/index.html          # the built page, committed so GitHub Pages can serve it;
+│                            # regenerate with `holographic_atlas/run.sh --publish`
 │
 ├── image_manipulation/      # exploratory Python 2 scripts, the original
 │   ├── phase_map_api.py     #   FFT demodulation + phase unwrap + manual background
@@ -88,7 +96,7 @@ staining it. Two questions were asked of that map here:
 - **Malaria** — does *Plasmodium falciparum* infection leave a detectable optical
   signature on an infected cell? (`images/malaria/`, positive vs. negative)
 
-`holographic_atlas/`'s interactive page answers both today, with the caveats it
+[The interactive page](https://zaverichintan.github.io/physics/) answers both today, with the caveats it
 states plainly (small n, uncalibrated wavelength/pixel-size, no clean monotonic Hb
 trend at this sample size). The `data_manipulation/` scripts were an earlier
 attempt at answering the malaria question with a trained classifier instead of a
